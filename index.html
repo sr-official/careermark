@@ -4,445 +4,629 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>CareerMark Bangladesh — Transforming Degrees into Employability</title>
-<link href="https://fonts.googleapis.com/css2?family=Sora:wght@300;400;600;700;800&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
 <style>
   :root {
-    --navy: #0F1F3D;
-    --navy-mid: #162D54;
-    --navy-light: #1E3A6E;
-    --teal: #00C2B8;
-    --teal-soft: #00E5D9;
-    --teal-dim: rgba(0,194,184,0.12);
-    --amber: #F5A623;
-    --amber-dim: rgba(245,166,35,0.15);
-    --white: #F0F4FF;
-    --slate: #4A5568;
-    --slate-light: #718096;
-    --bg-dark: #07111F;
-    --card: #13253F;
-    --card-border: rgba(0,194,184,0.2);
-    --success: #22C55E;
-    --purple: #8B5CF6;
+    --brand: #0057FF;
+    --brand-light: #E8F0FF;
+    --brand-mid: #3375FF;
+    --brand-dim: rgba(0,87,255,0.08);
+    --teal: #00A693;
+    --teal-light: #E6F7F5;
+    --amber: #E8920A;
+    --amber-light: #FEF3E2;
+    --purple: #6D44C0;
+    --purple-light: #F0EBFF;
+    --success: #14A05C;
+    --success-light: #E8F7EF;
+    --danger: #DC2626;
+    --white: #FFFFFF;
+    --bg: #F8FAFF;
+    --bg-alt: #F1F5FD;
+    --surface: #FFFFFF;
+    --border: #E2E8F4;
+    --border-strong: #C8D5EC;
+    --text-primary: #0D1B3E;
+    --text-secondary: #4A5878;
+    --text-muted: #7A8CAD;
+    --text-inverse: #FFFFFF;
+    --shadow-sm: 0 1px 4px rgba(13,27,62,0.06);
+    --shadow-md: 0 4px 16px rgba(13,27,62,0.10);
+    --shadow-lg: 0 12px 40px rgba(13,27,62,0.13);
+    --shadow-xl: 0 24px 64px rgba(13,27,62,0.15);
+    --radius-sm: 6px;
+    --radius-md: 10px;
+    --radius-lg: 16px;
+    --radius-xl: 22px;
   }
 
   * { margin:0; padding:0; box-sizing:border-box; }
-
-  html { scroll-behavior: smooth; }
-
+  :focus-visible { outline:2px solid var(--brand); outline-offset:2px; }
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { animation-duration:0.001ms !important; transition-duration:0.001ms !important; }
+  }
+  html { scroll-behavior:smooth; }
   body {
-    font-family: 'Inter', sans-serif;
-    background: var(--bg-dark);
-    color: var(--white);
-    overflow-x: hidden;
+    font-family:'Inter',sans-serif;
+    background:var(--white);
+    color:var(--text-primary);
+    overflow-x:hidden;
+    -webkit-font-smoothing:antialiased;
   }
 
   /* ─── NAV ─── */
   nav {
-    position: fixed; top:0; left:0; right:0; z-index:100;
-    display: flex; align-items:center; justify-content:space-between;
-    padding: 1rem 5%;
-    background: rgba(7,17,31,0.85);
-    backdrop-filter: blur(18px);
-    border-bottom: 1px solid rgba(0,194,184,0.1);
+    position:fixed; top:0; left:0; right:0; z-index:200;
+    display:flex; align-items:center; justify-content:space-between;
+    padding:0 5%;
+    height:68px;
+    background:rgba(255,255,255,0.97);
+    backdrop-filter:blur(20px);
+    border-bottom:1px solid var(--border);
+    box-shadow:var(--shadow-sm);
   }
   .nav-logo {
-    font-family:'Sora',sans-serif; font-weight:800; font-size:1.25rem;
-    color:#fff; text-decoration:none; letter-spacing:-0.02em;
+    font-family:'Plus Jakarta Sans',sans-serif; font-weight:800; font-size:1.2rem;
+    color:var(--text-primary); text-decoration:none; letter-spacing:-0.02em;
+    display:flex; align-items:center; gap:0.5rem;
   }
-  .nav-logo span { color:var(--teal); }
-  .nav-links { display:flex; gap:2rem; list-style:none; }
-  .nav-links a { color: var(--slate-light); text-decoration:none; font-size:0.875rem; font-weight:500; transition:color .2s; }
-  .nav-links a:hover { color:var(--teal); }
+  .nav-logo-mark {
+    width:32px; height:32px; background:var(--brand); border-radius:8px;
+    display:flex; align-items:center; justify-content:center;
+    color:#fff; font-size:0.85rem; font-weight:800; flex-shrink:0;
+  }
+  .nav-logo span { color:var(--brand); }
+  .nav-links { display:flex; gap:0.25rem; list-style:none; }
+  .nav-links a {
+    color:var(--text-secondary); text-decoration:none; font-size:0.875rem; font-weight:500;
+    padding:0.45rem 0.85rem; border-radius:var(--radius-sm); transition:all .18s;
+  }
+  .nav-links a:hover { color:var(--brand); background:var(--brand-dim); }
+  .nav-right { display:flex; align-items:center; gap:0.75rem; }
   .nav-cta {
-    background: var(--teal); color: var(--navy);
-    border:none; padding: 0.55rem 1.4rem; border-radius:6px;
+    background:var(--brand); color:#fff;
+    border:none; padding:0.55rem 1.3rem; border-radius:var(--radius-sm);
     font-family:'Inter',sans-serif; font-weight:600; font-size:0.875rem;
-    cursor:pointer; transition: all .2s;
+    cursor:pointer; transition:all .18s;
   }
-  .nav-cta:hover { background:var(--teal-soft); transform:translateY(-1px); }
+  .nav-cta:hover { background:var(--brand-mid); box-shadow:0 4px 12px rgba(0,87,255,0.25); transform:translateY(-1px); }
+  .nav-toggle {
+    display:none; flex-direction:column; justify-content:center; gap:5px;
+    width:36px; height:36px; background:transparent;
+    border:1px solid var(--border); border-radius:var(--radius-sm); cursor:pointer; padding:0;
+  }
+  .nav-toggle span { width:16px; height:2px; background:var(--text-primary); margin:0 auto; transition:all .25s; }
+  .nav-toggle.active span:nth-child(1) { transform:translateY(7px) rotate(45deg); }
+  .nav-toggle.active span:nth-child(2) { opacity:0; }
+  .nav-toggle.active span:nth-child(3) { transform:translateY(-7px) rotate(-45deg); }
 
   /* ─── HERO ─── */
   .hero {
-    min-height: 100vh;
-    display: flex; align-items:center;
-    padding: 8rem 5% 4rem;
+    min-height:100vh;
+    display:flex; align-items:center;
+    padding:7rem 5% 4rem;
+    background:var(--white);
     position:relative; overflow:hidden;
   }
-  .hero-bg {
-    position:absolute; inset:0; pointer-events:none;
-    background: radial-gradient(ellipse 60% 60% at 70% 50%, rgba(0,194,184,0.08) 0%, transparent 70%),
-                radial-gradient(ellipse 40% 40% at 20% 80%, rgba(245,166,35,0.05) 0%, transparent 60%);
+  .hero::before {
+    content:'';
+    position:absolute; top:0; right:0;
+    width:55%; height:100%;
+    background:linear-gradient(135deg, var(--bg) 0%, var(--bg-alt) 100%);
+    clip-path:polygon(8% 0,100% 0,100% 100%,0 100%);
+    pointer-events:none;
   }
   .hero-grid {
     display:grid; grid-template-columns:1fr 1fr; gap:4rem;
     align-items:center; max-width:1200px; margin:0 auto; width:100%;
+    position:relative; z-index:1;
   }
   .hero-eyebrow {
     display:inline-flex; align-items:center; gap:0.5rem;
-    background: var(--teal-dim); border:1px solid rgba(0,194,184,0.25);
-    color:var(--teal); font-size:0.75rem; font-weight:600; letter-spacing:0.08em;
-    text-transform:uppercase; padding:0.35rem 0.9rem; border-radius:100px;
+    background:var(--brand-dim); border:1px solid rgba(0,87,255,0.15);
+    color:var(--brand); font-size:0.72rem; font-weight:700; letter-spacing:0.1em;
+    text-transform:uppercase; padding:0.35rem 1rem; border-radius:100px;
     margin-bottom:1.5rem;
   }
   .hero-eyebrow::before {
     content:''; width:6px; height:6px; border-radius:50%;
-    background:var(--teal); animation: pulse-dot 1.8s infinite;
+    background:var(--brand); animation:pulse-dot 2s infinite;
   }
   @keyframes pulse-dot {
     0%,100% { opacity:1; transform:scale(1); }
     50% { opacity:0.4; transform:scale(1.4); }
   }
   .hero h1 {
-    font-family:'Sora',sans-serif; font-size:clamp(2.2rem,4.5vw,3.6rem);
-    font-weight:800; line-height:1.1; letter-spacing:-0.03em;
-    margin-bottom:1.25rem;
+    font-family:'Plus Jakarta Sans',sans-serif; font-size:clamp(2.4rem,4.5vw,3.7rem);
+    font-weight:800; line-height:1.08; letter-spacing:-0.03em;
+    color:var(--text-primary); margin-bottom:1.25rem;
   }
-  .hero h1 .accent { color:var(--teal); }
+  .hero h1 .accent { color:var(--brand); }
   .hero p {
-    font-size:1.05rem; color:var(--slate-light); line-height:1.75;
+    font-size:1.05rem; color:var(--text-secondary); line-height:1.75;
     max-width:480px; margin-bottom:2rem;
   }
-  .hero-actions { display:flex; gap:1rem; flex-wrap:wrap; }
+  .hero-actions { display:flex; gap:0.75rem; flex-wrap:wrap; }
   .btn-primary {
-    background: var(--teal); color: var(--navy);
-    border:none; padding:0.85rem 2rem; border-radius:8px;
+    background:var(--brand); color:#fff;
+    border:none; padding:0.85rem 2rem; border-radius:var(--radius-sm);
     font-family:'Inter',sans-serif; font-weight:700; font-size:0.95rem;
     cursor:pointer; transition:all .2s; text-decoration:none; display:inline-block;
   }
-  .btn-primary:hover { background:var(--teal-soft); transform:translateY(-2px); box-shadow:0 8px 24px rgba(0,194,184,0.25); }
+  .btn-primary:hover { background:var(--brand-mid); transform:translateY(-2px); box-shadow:0 8px 24px rgba(0,87,255,0.25); }
   .btn-secondary {
-    background:transparent; color:var(--white);
-    border:1px solid rgba(240,244,255,0.2); padding:0.85rem 2rem; border-radius:8px;
+    background:var(--white); color:var(--text-primary);
+    border:1.5px solid var(--border-strong); padding:0.85rem 2rem; border-radius:var(--radius-sm);
     font-family:'Inter',sans-serif; font-weight:600; font-size:0.95rem;
     cursor:pointer; transition:all .2s; text-decoration:none; display:inline-block;
   }
-  .btn-secondary:hover { border-color:var(--teal); color:var(--teal); }
+  .btn-secondary:hover { border-color:var(--brand); color:var(--brand); background:var(--brand-dim); }
 
-  /* Stats row */
-  .hero-stats { display:flex; gap:2.5rem; margin-top:2.5rem; }
-  .stat-item { }
+  .hero-stats { display:flex; gap:2.5rem; margin-top:2.5rem; padding-top:2.5rem; border-top:1px solid var(--border); }
   .stat-num {
-    font-family:'Sora',sans-serif; font-size:1.8rem; font-weight:800;
-    color:var(--white); line-height:1;
+    font-family:'Plus Jakarta Sans',sans-serif; font-size:1.9rem; font-weight:800;
+    color:var(--text-primary); line-height:1;
   }
-  .stat-num span { color:var(--teal); }
-  .stat-label { font-size:0.75rem; color:var(--slate-light); margin-top:0.2rem; font-weight:500; }
+  .stat-num span { color:var(--brand); }
+  .stat-label { font-size:0.75rem; color:var(--text-muted); margin-top:0.25rem; font-weight:500; }
 
-  /* Hero visual */
+  /* Hero card */
   .hero-visual { position:relative; }
   .profile-card {
-    background: var(--card);
-    border: 1px solid var(--card-border);
-    border-radius:16px; padding:1.5rem;
-    box-shadow: 0 24px 64px rgba(0,0,0,0.5);
+    background:var(--white);
+    border:1px solid var(--border);
+    border-radius:var(--radius-xl); padding:1.75rem;
+    box-shadow:var(--shadow-xl);
   }
   .profile-card-header { display:flex; align-items:center; gap:1rem; margin-bottom:1.5rem; }
   .avatar {
     width:52px; height:52px; border-radius:50%;
-    background: linear-gradient(135deg, var(--teal), var(--purple));
+    background:linear-gradient(135deg, var(--brand), var(--purple));
     display:flex; align-items:center; justify-content:center;
-    font-family:'Sora',sans-serif; font-weight:700; font-size:1.2rem; color:#fff;
+    font-family:'Plus Jakarta Sans',sans-serif; font-weight:700; font-size:1.1rem; color:#fff;
+    flex-shrink:0;
   }
-  .profile-name { font-family:'Sora',sans-serif; font-weight:700; font-size:1rem; }
-  .profile-sub { font-size:0.78rem; color:var(--slate-light); margin-top:0.1rem; }
+  .profile-name { font-family:'Plus Jakarta Sans',sans-serif; font-weight:700; font-size:1rem; color:var(--text-primary); }
+  .profile-sub { font-size:0.78rem; color:var(--text-muted); margin-top:0.15rem; }
   .emp-index {
-    background: var(--teal-dim); border:1px solid var(--card-border);
-    border-radius:10px; padding:1rem; margin-bottom:1rem;
+    background:linear-gradient(135deg, var(--brand-dim), rgba(0,87,255,0.04));
+    border:1px solid rgba(0,87,255,0.15);
+    border-radius:var(--radius-md); padding:1rem 1.25rem; margin-bottom:1.25rem;
     display:flex; align-items:center; justify-content:space-between;
   }
-  .emp-index-label { font-size:0.75rem; color:var(--slate-light); font-weight:500; margin-bottom:0.2rem; }
-  .emp-index-val { font-family:'Sora',sans-serif; font-weight:800; font-size:1.8rem; color:var(--teal); }
-  .emp-index-badge { background:rgba(34,197,94,0.15); color:var(--success); font-size:0.72rem; font-weight:600; padding:0.2rem 0.6rem; border-radius:100px; }
-  .skill-bars { display:flex; flex-direction:column; gap:0.65rem; }
+  .emp-index-label { font-size:0.72rem; color:var(--text-muted); font-weight:500; margin-bottom:0.15rem; }
+  .emp-index-val { font-family:'Plus Jakarta Sans',sans-serif; font-weight:800; font-size:2rem; color:var(--brand); }
+  .emp-index-badge { background:var(--success-light); color:var(--success); font-size:0.72rem; font-weight:700; padding:0.3rem 0.75rem; border-radius:100px; }
+  .skill-bars { display:flex; flex-direction:column; gap:0.7rem; }
   .skill-bar-row { display:flex; align-items:center; gap:0.75rem; }
-  .skill-bar-label { font-size:0.72rem; color:var(--slate-light); width:100px; white-space:nowrap; }
-  .skill-bar-track { flex:1; height:6px; background:rgba(255,255,255,0.07); border-radius:100px; overflow:hidden; }
-  .skill-bar-fill { height:100%; border-radius:100px; background:var(--teal); }
-  .skill-bar-pct { font-size:0.72rem; color:var(--teal); font-weight:600; width:30px; text-align:right; }
-  .verified-badges { display:flex; gap:0.5rem; flex-wrap:wrap; margin-top:1rem; }
+  .skill-bar-label { font-size:0.72rem; color:var(--text-secondary); width:110px; white-space:nowrap; font-weight:500; }
+  .skill-bar-track { flex:1; height:5px; background:var(--bg-alt); border-radius:100px; overflow:hidden; }
+  .skill-bar-fill { height:100%; border-radius:100px; background:var(--brand); }
+  .skill-bar-pct { font-size:0.72rem; color:var(--brand); font-weight:700; width:28px; text-align:right; }
+  .verified-badges { display:flex; gap:0.4rem; flex-wrap:wrap; margin-top:1.25rem; }
   .badge {
-    font-size:0.68rem; font-weight:600; padding:0.2rem 0.6rem; border-radius:100px;
+    font-size:0.68rem; font-weight:600; padding:0.22rem 0.65rem; border-radius:100px;
     display:flex; align-items:center; gap:0.3rem;
   }
-  .badge-teal { background:var(--teal-dim); color:var(--teal); border:1px solid rgba(0,194,184,0.25); }
-  .badge-amber { background:var(--amber-dim); color:var(--amber); border:1px solid rgba(245,166,35,0.25); }
-  .badge-purple { background:rgba(139,92,246,0.12); color:var(--purple); border:1px solid rgba(139,92,246,0.25); }
+  .badge-blue { background:var(--brand-dim); color:var(--brand); border:1px solid rgba(0,87,255,0.2); }
+  .badge-amber { background:var(--amber-light); color:var(--amber); border:1px solid rgba(232,146,10,0.25); }
+  .badge-purple { background:var(--purple-light); color:var(--purple); border:1px solid rgba(109,68,192,0.2); }
 
-  /* Floating notification */
   .float-notif {
-    position:absolute; bottom:-1.5rem; right:-1.5rem;
-    background:var(--card); border:1px solid var(--card-border);
-    border-radius:10px; padding:0.75rem 1rem;
+    position:absolute; bottom:-1.25rem; right:-1rem;
+    background:var(--white); border:1px solid var(--border);
+    border-radius:var(--radius-md); padding:0.75rem 1rem;
     display:flex; align-items:center; gap:0.75rem;
-    box-shadow:0 8px 32px rgba(0,0,0,0.4);
-    animation: float-up 3s ease-in-out infinite;
+    box-shadow:var(--shadow-lg);
+    animation:float-up 3s ease-in-out infinite;
   }
-  @keyframes float-up {
-    0%,100% { transform:translateY(0); }
-    50% { transform:translateY(-8px); }
-  }
-  .notif-icon { width:32px; height:32px; border-radius:8px; background:rgba(34,197,94,0.15); display:flex; align-items:center; justify-content:center; font-size:1rem; }
-  .notif-text { font-size:0.72rem; }
-  .notif-title { font-weight:600; margin-bottom:0.1rem; }
-  .notif-sub { color:var(--slate-light); }
+  @keyframes float-up { 0%,100% { transform:translateY(0); } 50% { transform:translateY(-8px); } }
+  .notif-icon { width:34px; height:34px; border-radius:8px; background:var(--success-light); display:flex; align-items:center; justify-content:center; font-size:1rem; }
+  .notif-title { font-size:0.75rem; font-weight:700; color:var(--text-primary); margin-bottom:0.1rem; }
+  .notif-sub { font-size:0.68rem; color:var(--text-muted); }
 
   /* ─── SECTION COMMON ─── */
-  section { padding: 6rem 5%; }
+  section { padding:6rem 5%; }
   .section-eyebrow {
-    font-size:0.72rem; font-weight:600; letter-spacing:0.1em; text-transform:uppercase;
-    color:var(--teal); margin-bottom:0.75rem;
+    font-size:0.7rem; font-weight:700; letter-spacing:0.12em; text-transform:uppercase;
+    color:var(--brand); margin-bottom:0.75rem; display:block;
   }
   .section-title {
-    font-family:'Sora',sans-serif; font-size:clamp(1.8rem,3vw,2.5rem);
-    font-weight:800; letter-spacing:-0.02em; line-height:1.15;
-    margin-bottom:1rem;
+    font-family:'Plus Jakarta Sans',sans-serif; font-size:clamp(1.8rem,3vw,2.6rem);
+    font-weight:800; letter-spacing:-0.025em; line-height:1.15;
+    color:var(--text-primary); margin-bottom:1rem;
   }
-  .section-sub { color:var(--slate-light); font-size:1rem; line-height:1.7; max-width:560px; }
+  .section-sub { color:var(--text-secondary); font-size:1.05rem; line-height:1.7; max-width:560px; }
   .section-inner { max-width:1200px; margin:0 auto; }
 
+  /* ─── LOGOS / TRUST BAR ─── */
+  .trust-bar {
+    background:var(--bg); border-top:1px solid var(--border); border-bottom:1px solid var(--border);
+    padding:1.75rem 5%;
+  }
+  .trust-inner { max-width:1200px; margin:0 auto; display:flex; align-items:center; gap:2.5rem; flex-wrap:wrap; justify-content:center; }
+  .trust-label { font-size:0.72rem; font-weight:600; color:var(--text-muted); letter-spacing:0.08em; text-transform:uppercase; white-space:nowrap; }
+  .trust-logos { display:flex; gap:2rem; flex-wrap:wrap; align-items:center; }
+  .trust-logo {
+    font-family:'Plus Jakarta Sans',sans-serif; font-weight:700; font-size:0.9rem;
+    color:var(--text-muted); letter-spacing:-0.01em; opacity:0.65;
+    transition:opacity .2s;
+  }
+  .trust-logo:hover { opacity:1; color:var(--text-secondary); }
+
   /* ─── PROBLEM ─── */
-  .problem-section { background: var(--navy); }
+  .problem-section { background:var(--bg); }
   .problem-grid { display:grid; grid-template-columns:1fr 1fr; gap:4rem; align-items:center; }
-  .problem-points { display:flex; flex-direction:column; gap:1.25rem; margin-top:2rem; }
+  .problem-points { display:flex; flex-direction:column; gap:1rem; margin-top:2rem; }
   .problem-point {
     display:flex; gap:1rem; align-items:flex-start;
-    background:rgba(255,255,255,0.03); border:1px solid rgba(255,255,255,0.07);
-    border-radius:10px; padding:1rem 1.25rem;
-    transition: border-color .2s;
+    background:var(--white); border:1px solid var(--border);
+    border-radius:var(--radius-md); padding:1.1rem 1.25rem;
+    transition:all .2s; cursor:default;
   }
-  .problem-point:hover { border-color:rgba(0,194,184,0.25); }
-  .problem-point-icon { font-size:1.2rem; margin-top:0.1rem; }
-  .problem-point-title { font-weight:600; font-size:0.9rem; margin-bottom:0.2rem; }
-  .problem-point-desc { font-size:0.82rem; color:var(--slate-light); line-height:1.55; }
+  .problem-point:hover { border-color:var(--brand); box-shadow:var(--shadow-sm); transform:translateX(3px); }
+  .problem-point-icon {
+    width:36px; height:36px; border-radius:var(--radius-sm); flex-shrink:0;
+    display:flex; align-items:center; justify-content:center; font-size:1rem;
+    background:var(--bg-alt);
+  }
+  .problem-point-title { font-weight:700; font-size:0.9rem; color:var(--text-primary); margin-bottom:0.2rem; }
+  .problem-point-desc { font-size:0.82rem; color:var(--text-secondary); line-height:1.55; }
   .gap-visual {
-    background: var(--card); border:1px solid var(--card-border);
-    border-radius:16px; padding:2rem; text-align:center;
+    background:var(--white); border:1px solid var(--border);
+    border-radius:var(--radius-xl); padding:2rem; text-align:center;
+    box-shadow:var(--shadow-md);
   }
-  .gap-stat { font-family:'Sora',sans-serif; font-size:3.5rem; font-weight:800; color:var(--amber); line-height:1; }
-  .gap-stat-label { color:var(--slate-light); font-size:0.85rem; margin-top:0.5rem; margin-bottom:2rem; }
+  .gap-stat { font-family:'Plus Jakarta Sans',sans-serif; font-size:3.8rem; font-weight:800; color:var(--amber); line-height:1; }
+  .gap-stat-label { color:var(--text-secondary); font-size:0.85rem; margin-top:0.5rem; margin-bottom:2rem; line-height:1.5; }
   .funnel { display:flex; flex-direction:column; gap:0.5rem; }
-  .funnel-row { padding:0.65rem 1rem; border-radius:6px; font-size:0.82rem; font-weight:600; text-align:left; display:flex; align-items:center; justify-content:space-between; }
-  .funnel-1 { background:rgba(0,194,184,0.15); color:var(--teal); }
-  .funnel-2 { background:rgba(139,92,246,0.12); color:var(--purple); }
-  .funnel-3 { background:rgba(245,166,35,0.12); color:var(--amber); }
-  .funnel-4 { background:rgba(239,68,68,0.12); color:#EF4444; }
-  .funnel-count { font-size:0.72rem; opacity:0.7; }
+  .funnel-row { padding:0.7rem 1rem; border-radius:var(--radius-sm); font-size:0.82rem; font-weight:600; text-align:left; display:flex; align-items:center; justify-content:space-between; }
+  .funnel-1 { background:rgba(0,87,255,0.08); color:var(--brand); }
+  .funnel-2 { background:var(--purple-light); color:var(--purple); }
+  .funnel-3 { background:var(--amber-light); color:var(--amber); }
+  .funnel-4 { background:#FEE2E2; color:var(--danger); }
+  .funnel-count { font-size:0.72rem; opacity:0.75; font-weight:600; }
 
   /* ─── FEATURES ─── */
-  .features-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:1.5rem; margin-top:3rem; }
+  .features-section { background:var(--white); }
+  .features-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:1.25rem; margin-top:3rem; }
   .feature-card {
-    background: var(--card);
-    border:1px solid var(--card-border);
-    border-radius:14px; padding:1.75rem;
-    transition: all .25s;
-    position:relative; overflow:hidden;
+    background:var(--white);
+    border:1px solid var(--border);
+    border-radius:var(--radius-lg); padding:1.75rem;
+    transition:all .25s; position:relative; overflow:hidden;
   }
-  .feature-card::before {
-    content:''; position:absolute; top:0; left:0; right:0; height:2px;
-    background: linear-gradient(90deg, var(--teal), var(--purple));
-    opacity:0; transition: opacity .25s;
+  .feature-card::after {
+    content:''; position:absolute; inset:0;
+    background:linear-gradient(135deg, var(--brand-dim) 0%, transparent 60%);
+    opacity:0; transition:opacity .25s;
   }
-  .feature-card:hover::before { opacity:1; }
-  .feature-card:hover { transform:translateY(-4px); border-color:rgba(0,194,184,0.35); }
-  .feature-icon { font-size:1.75rem; margin-bottom:1rem; }
-  .feature-title { font-family:'Sora',sans-serif; font-weight:700; font-size:1rem; margin-bottom:0.5rem; }
-  .feature-desc { font-size:0.83rem; color:var(--slate-light); line-height:1.6; }
+  .feature-card:hover { transform:translateY(-4px); box-shadow:var(--shadow-lg); border-color:rgba(0,87,255,0.2); }
+  .feature-card:hover::after { opacity:1; }
+  .feature-icon-wrap {
+    width:44px; height:44px; border-radius:var(--radius-md);
+    background:var(--brand-dim); display:flex; align-items:center; justify-content:center;
+    font-size:1.25rem; margin-bottom:1.1rem;
+  }
+  .feature-title { font-family:'Plus Jakarta Sans',sans-serif; font-weight:700; font-size:0.95rem; margin-bottom:0.5rem; color:var(--text-primary); }
+  .feature-desc { font-size:0.82rem; color:var(--text-secondary); line-height:1.65; }
 
   /* ─── DASHBOARD ─── */
-  .dashboard-section { background: var(--navy); }
-  .tab-row { display:flex; gap:0.5rem; margin-bottom:2rem; }
+  .dashboard-section { background:var(--bg); }
+  .tab-row { display:flex; gap:0.4rem; margin-top:2rem; margin-bottom:2rem; background:var(--bg-alt); padding:0.3rem; border-radius:var(--radius-md); display:inline-flex; border:1px solid var(--border); }
   .tab-btn {
-    padding:0.6rem 1.25rem; border-radius:8px;
-    border:1px solid rgba(255,255,255,0.1); background:transparent;
-    color:var(--slate-light); font-family:'Inter',sans-serif; font-weight:600; font-size:0.85rem;
+    padding:0.55rem 1.4rem; border-radius:var(--radius-sm);
+    border:none; background:transparent;
+    color:var(--text-muted); font-family:'Inter',sans-serif; font-weight:600; font-size:0.85rem;
     cursor:pointer; transition:all .2s;
   }
-  .tab-btn.active {
-    background:var(--teal); color:var(--navy); border-color:var(--teal);
-  }
-  .tab-btn:hover:not(.active) { border-color:var(--teal); color:var(--teal); }
+  .tab-btn.active { background:var(--white); color:var(--brand); box-shadow:var(--shadow-sm); }
+  .tab-btn:hover:not(.active) { color:var(--text-secondary); }
   .tab-panel { display:none; }
-  .tab-panel.active { display:block; animation: fade-in .3s ease; }
+  .tab-panel.active { display:block; animation:fade-in .3s ease; }
   @keyframes fade-in { from { opacity:0; transform:translateY(8px); } to { opacity:1; transform:translateY(0); } }
 
-  /* Dashboard UI */
-  .dash-layout { display:grid; grid-template-columns:220px 1fr; gap:1.5rem; background:var(--card); border:1px solid var(--card-border); border-radius:16px; overflow:hidden; min-height:520px; }
-  .dash-sidebar { background:var(--navy); border-right:1px solid var(--card-border); padding:1.5rem 1rem; }
-  .dash-brand { font-family:'Sora',sans-serif; font-weight:800; font-size:0.95rem; color:var(--teal); margin-bottom:2rem; padding:0 0.5rem; }
-  .sidebar-nav { display:flex; flex-direction:column; gap:0.25rem; }
+  .dash-layout { display:grid; grid-template-columns:220px 1fr; background:var(--white); border:1px solid var(--border); border-radius:var(--radius-xl); overflow:hidden; min-height:540px; box-shadow:var(--shadow-lg); }
+  .dash-sidebar { background:var(--text-primary); padding:1.5rem 1rem; }
+  .dash-brand { font-family:'Plus Jakarta Sans',sans-serif; font-weight:800; font-size:0.9rem; color:#fff; margin-bottom:2rem; padding:0 0.5rem; opacity:0.95; }
+  .dash-brand span { color:#60A5FA; }
+  .sidebar-nav { display:flex; flex-direction:column; gap:0.15rem; }
   .sidebar-item {
     display:flex; align-items:center; gap:0.75rem;
-    padding:0.6rem 0.75rem; border-radius:8px;
-    font-size:0.82rem; font-weight:500; color:var(--slate-light);
-    cursor:pointer; transition: all .15s;
+    padding:0.6rem 0.85rem; border-radius:var(--radius-sm);
+    font-size:0.82rem; font-weight:500; color:rgba(255,255,255,0.55);
+    cursor:pointer; transition:all .15s;
   }
-  .sidebar-item:hover, .sidebar-item.active { background:var(--teal-dim); color:var(--teal); }
-  .sidebar-item .si-icon { width:16px; text-align:center; }
-  .dash-content { padding:1.75rem; overflow:auto; }
+  .sidebar-item:hover { background:rgba(255,255,255,0.08); color:rgba(255,255,255,0.9); }
+  .sidebar-item.active { background:rgba(96,165,250,0.15); color:#93C5FD; }
+  .si-icon { width:16px; text-align:center; font-size:0.9rem; }
+
+  .dash-content { padding:1.75rem; overflow:auto; background:var(--bg); }
   .dash-header { display:flex; align-items:center; justify-content:space-between; margin-bottom:1.5rem; }
-  .dash-title { font-family:'Sora',sans-serif; font-weight:700; font-size:1.1rem; }
-  .dash-date { font-size:0.75rem; color:var(--slate-light); }
-  .metric-row { display:grid; grid-template-columns:repeat(3,1fr); gap:1rem; margin-bottom:1.5rem; }
-  .metric-card { background:var(--navy); border:1px solid rgba(255,255,255,0.06); border-radius:10px; padding:1rem; }
-  .metric-label { font-size:0.72rem; color:var(--slate-light); font-weight:500; margin-bottom:0.4rem; text-transform:uppercase; letter-spacing:0.06em; }
-  .metric-val { font-family:'Sora',sans-serif; font-size:1.6rem; font-weight:800; }
-  .metric-val.teal { color:var(--teal); }
+  .dash-title { font-family:'Plus Jakarta Sans',sans-serif; font-weight:700; font-size:1.1rem; color:var(--text-primary); }
+  .dash-date { font-size:0.75rem; color:var(--text-muted); background:var(--white); border:1px solid var(--border); padding:0.3rem 0.75rem; border-radius:100px; }
+
+  .metric-row { display:grid; grid-template-columns:repeat(3,1fr); gap:1rem; margin-bottom:1.25rem; }
+  .metric-card { background:var(--white); border:1px solid var(--border); border-radius:var(--radius-md); padding:1.1rem 1.25rem; }
+  .metric-label { font-size:0.68rem; color:var(--text-muted); font-weight:600; margin-bottom:0.4rem; text-transform:uppercase; letter-spacing:0.08em; }
+  .metric-val { font-family:'Plus Jakarta Sans',sans-serif; font-size:1.7rem; font-weight:800; }
+  .metric-val.blue { color:var(--brand); }
   .metric-val.amber { color:var(--amber); }
   .metric-val.purple { color:var(--purple); }
-  .metric-change { font-size:0.72rem; color:var(--success); margin-top:0.2rem; }
+  .metric-change { font-size:0.7rem; color:var(--success); margin-top:0.25rem; font-weight:600; }
 
-  /* Chart */
   .chart-row { display:grid; grid-template-columns:1fr 1fr; gap:1rem; margin-bottom:1rem; }
-  .chart-box { background:var(--navy); border:1px solid rgba(255,255,255,0.06); border-radius:10px; padding:1rem; }
-  .chart-box-title { font-size:0.78rem; font-weight:600; color:var(--slate-light); margin-bottom:0.75rem; text-transform:uppercase; letter-spacing:0.06em; }
+  .chart-box { background:var(--white); border:1px solid var(--border); border-radius:var(--radius-md); padding:1.1rem; }
+  .chart-box-title { font-size:0.72rem; font-weight:700; color:var(--text-muted); margin-bottom:0.75rem; text-transform:uppercase; letter-spacing:0.08em; }
   canvas { width:100% !important; }
+  .radar-wrap { display:flex; align-items:center; justify-content:center; }
 
-  /* Radar */
-  .radar-wrap { display:flex; align-items:center; justify-content:center; padding:0.5rem 0; }
-
-  /* Activity feed */
-  .activity-feed { display:flex; flex-direction:column; gap:0.6rem; }
-  .activity-item {
-    display:flex; align-items:center; gap:0.75rem;
-    background:var(--navy); border:1px solid rgba(255,255,255,0.06);
-    border-radius:8px; padding:0.65rem 0.85rem; font-size:0.78rem;
-  }
+  .activity-feed { display:flex; flex-direction:column; gap:0.5rem; }
+  .activity-item { display:flex; align-items:center; gap:0.75rem; background:var(--bg); border:1px solid var(--border); border-radius:var(--radius-sm); padding:0.6rem 0.85rem; font-size:0.78rem; }
   .activity-dot { width:8px; height:8px; border-radius:50%; flex-shrink:0; }
-  .activity-text { flex:1; }
-  .activity-time { color:var(--slate-light); font-size:0.7rem; }
+  .activity-text { flex:1; color:var(--text-secondary); }
+  .activity-text strong { color:var(--text-primary); }
+  .activity-time { color:var(--text-muted); font-size:0.7rem; }
 
-  /* Employer dashboard */
+  /* Employer tables */
   .candidate-table { width:100%; border-collapse:collapse; }
-  .candidate-table th { font-size:0.7rem; font-weight:600; text-transform:uppercase; letter-spacing:0.08em; color:var(--slate-light); padding:0.5rem 0.75rem; text-align:left; border-bottom:1px solid rgba(255,255,255,0.07); }
-  .candidate-table td { padding:0.75rem; font-size:0.82rem; border-bottom:1px solid rgba(255,255,255,0.04); }
-  .candidate-table tr:hover td { background:rgba(255,255,255,0.02); }
-  .emp-score { font-family:'Sora',sans-serif; font-weight:700; font-size:0.9rem; color:var(--teal); }
-  .status-pill { display:inline-block; padding:0.18rem 0.6rem; border-radius:100px; font-size:0.68rem; font-weight:600; }
-  .pill-green { background:rgba(34,197,94,0.12); color:var(--success); }
-  .pill-amber { background:rgba(245,166,35,0.12); color:var(--amber); }
-  .pill-purple { background:rgba(139,92,246,0.12); color:var(--purple); }
+  .candidate-table th { font-size:0.68rem; font-weight:700; text-transform:uppercase; letter-spacing:0.08em; color:var(--text-muted); padding:0.5rem 0.85rem; text-align:left; border-bottom:1px solid var(--border); }
+  .candidate-table td { padding:0.75rem 0.85rem; font-size:0.82rem; border-bottom:1px solid var(--border); color:var(--text-secondary); }
+  .candidate-table td:first-child { color:var(--text-primary); font-weight:600; }
+  .candidate-table tr:last-child td { border-bottom:none; }
+  .candidate-table tr:hover td { background:var(--bg); }
+  .emp-score { font-family:'Plus Jakarta Sans',sans-serif; font-weight:700; font-size:0.9rem; color:var(--brand); }
+  .status-pill { display:inline-block; padding:0.2rem 0.7rem; border-radius:100px; font-size:0.67rem; font-weight:700; }
+  .pill-green { background:var(--success-light); color:var(--success); }
+  .pill-amber { background:var(--amber-light); color:var(--amber); }
+  .pill-purple { background:var(--purple-light); color:var(--purple); }
 
   /* ─── BUSINESS MODEL ─── */
-  .model-grid { display:grid; grid-template-columns:repeat(2,1fr); gap:1.5rem; margin-top:3rem; }
+  .model-section { background:var(--white); }
+  .model-grid { display:grid; grid-template-columns:repeat(2,1fr); gap:1.25rem; margin-top:3rem; }
   .model-card {
-    background: var(--card);
-    border:1px solid var(--card-border);
-    border-radius:14px; padding:1.75rem;
+    background:var(--bg);
+    border:1px solid var(--border);
+    border-radius:var(--radius-lg); padding:1.75rem;
     display:flex; flex-direction:column; gap:0.75rem;
+    transition:all .2s;
   }
+  .model-card:hover { background:var(--white); box-shadow:var(--shadow-md); border-color:rgba(0,87,255,0.2); }
   .model-card-top { display:flex; align-items:center; justify-content:space-between; }
-  .model-stream { font-family:'Sora',sans-serif; font-weight:700; font-size:0.95rem; }
-  .model-buyer { font-size:0.72rem; color:var(--slate-light); background:rgba(255,255,255,0.06); padding:0.2rem 0.6rem; border-radius:100px; }
-  .model-desc { font-size:0.83rem; color:var(--slate-light); line-height:1.6; }
+  .model-stream { font-family:'Plus Jakarta Sans',sans-serif; font-weight:700; font-size:0.95rem; color:var(--text-primary); }
+  .model-buyer { font-size:0.7rem; color:var(--text-muted); background:var(--white); border:1px solid var(--border); padding:0.2rem 0.65rem; border-radius:100px; font-weight:600; }
+  .model-desc { font-size:0.83rem; color:var(--text-secondary); line-height:1.6; }
+  .model-icon { font-size:1.4rem; }
 
   /* ─── ROADMAP ─── */
-  .roadmap-section { background:var(--navy); }
-  .roadmap-track { position:relative; margin-top:3rem; padding-left:2rem; }
-  .roadmap-track::before { content:''; position:absolute; left:0; top:0; bottom:0; width:2px; background:linear-gradient(180deg, var(--teal), var(--purple)); border-radius:2px; }
+  .roadmap-section { background:var(--bg); }
+  .roadmap-track { position:relative; margin-top:3rem; padding-left:2.25rem; }
+  .roadmap-track::before { content:''; position:absolute; left:0; top:0; bottom:0; width:2px; background:linear-gradient(180deg, var(--brand), var(--purple)); border-radius:2px; }
   .roadmap-item { position:relative; margin-bottom:2.5rem; }
   .roadmap-dot {
-    position:absolute; left:-2.35rem; top:0.1rem;
+    position:absolute; left:-2.45rem; top:0.15rem;
     width:14px; height:14px; border-radius:50%;
-    background:var(--teal); border:2px solid var(--bg-dark);
-    box-shadow: 0 0 0 4px rgba(0,194,184,0.15);
+    background:var(--brand); border:2.5px solid var(--bg);
+    box-shadow:0 0 0 4px rgba(0,87,255,0.15);
   }
-  .roadmap-phase { font-size:0.72rem; font-weight:600; text-transform:uppercase; letter-spacing:0.1em; color:var(--teal); margin-bottom:0.35rem; }
-  .roadmap-title { font-family:'Sora',sans-serif; font-weight:700; font-size:1rem; margin-bottom:0.35rem; }
-  .roadmap-desc { font-size:0.83rem; color:var(--slate-light); line-height:1.6; }
-  .roadmap-tag { display:inline-block; margin-top:0.5rem; background:var(--amber-dim); color:var(--amber); font-size:0.7rem; font-weight:600; padding:0.2rem 0.6rem; border-radius:100px; }
+  .roadmap-phase { font-size:0.7rem; font-weight:700; text-transform:uppercase; letter-spacing:0.1em; color:var(--brand); margin-bottom:0.35rem; }
+  .roadmap-title { font-family:'Plus Jakarta Sans',sans-serif; font-weight:700; font-size:1rem; margin-bottom:0.35rem; color:var(--text-primary); }
+  .roadmap-desc { font-size:0.83rem; color:var(--text-secondary); line-height:1.65; }
+  .roadmap-tag { display:inline-block; margin-top:0.5rem; background:var(--amber-light); color:var(--amber); border:1px solid rgba(232,146,10,0.2); font-size:0.7rem; font-weight:700; padding:0.22rem 0.7rem; border-radius:100px; }
 
   /* ─── FINANCIALS ─── */
+  .financials-section { background:var(--white); }
   .financial-grid { display:grid; grid-template-columns:1fr 1fr; gap:3rem; align-items:start; margin-top:3rem; }
-  .fin-table { background:var(--card); border:1px solid var(--card-border); border-radius:14px; overflow:hidden; }
-  .fin-table-header { background:var(--navy-mid); padding:1rem 1.25rem; font-family:'Sora',sans-serif; font-weight:700; font-size:0.9rem; display:flex; justify-content:space-between; }
-  .fin-row { display:grid; grid-template-columns:1fr 1fr 1fr; padding:0.9rem 1.25rem; border-bottom:1px solid rgba(255,255,255,0.05); font-size:0.85rem; }
+  .fin-table { background:var(--white); border:1px solid var(--border); border-radius:var(--radius-lg); overflow:hidden; box-shadow:var(--shadow-sm); }
+  .fin-table-header { background:var(--text-primary); padding:1.1rem 1.5rem; font-family:'Plus Jakarta Sans',sans-serif; font-weight:700; font-size:0.9rem; color:#fff; display:flex; justify-content:space-between; }
+  .fin-table-header span:last-child { color:#93C5FD; }
+  .fin-row { display:grid; grid-template-columns:1fr 1fr 1fr; padding:0.9rem 1.5rem; border-bottom:1px solid var(--border); font-size:0.85rem; align-items:center; }
+  .fin-row.header-row { background:var(--bg); font-size:0.68rem; color:var(--text-muted); font-weight:700; letter-spacing:0.08em; text-transform:uppercase; }
   .fin-row:last-child { border-bottom:none; }
-  .fin-row .year { color:var(--slate-light); font-weight:500; }
-  .fin-row .users { font-weight:600; }
-  .fin-row .rev { font-family:'Sora',sans-serif; font-weight:700; color:var(--teal); }
-  .fund-breakdown { background:var(--card); border:1px solid var(--card-border); border-radius:14px; padding:1.5rem; }
-  .fund-title { font-family:'Sora',sans-serif; font-weight:700; font-size:0.95rem; margin-bottom:1.25rem; }
-  .fund-item { margin-bottom:1rem; }
-  .fund-item-top { display:flex; justify-content:space-between; align-items:center; margin-bottom:0.4rem; }
-  .fund-item-label { font-size:0.82rem; font-weight:500; }
-  .fund-item-pct { font-size:0.82rem; font-weight:700; color:var(--teal); }
-  .fund-bar-track { height:8px; background:rgba(255,255,255,0.07); border-radius:100px; overflow:hidden; }
+  .fin-row .year { color:var(--text-secondary); font-weight:500; }
+  .fin-row .users { font-weight:700; color:var(--text-primary); }
+  .fin-row .rev { font-family:'Plus Jakarta Sans',sans-serif; font-weight:800; color:var(--brand); }
+  .seed-callout { margin-top:1rem; background:var(--brand-dim); border:1px solid rgba(0,87,255,0.15); border-radius:var(--radius-md); padding:1.1rem 1.25rem; }
+  .seed-callout strong { color:var(--brand); font-size:0.9rem; }
+  .seed-callout div { color:var(--text-secondary); font-size:0.8rem; margin-top:0.3rem; line-height:1.6; }
+
+  .fund-breakdown { background:var(--bg); border:1px solid var(--border); border-radius:var(--radius-lg); padding:1.75rem; }
+  .fund-title { font-family:'Plus Jakarta Sans',sans-serif; font-weight:700; font-size:0.95rem; margin-bottom:1.5rem; color:var(--text-primary); }
+  .fund-item { margin-bottom:1.1rem; }
+  .fund-item-top { display:flex; justify-content:space-between; align-items:center; margin-bottom:0.45rem; }
+  .fund-item-label { font-size:0.82rem; font-weight:500; color:var(--text-secondary); }
+  .fund-item-pct { font-size:0.82rem; font-weight:800; color:var(--brand); }
+  .fund-bar-track { height:7px; background:var(--border); border-radius:100px; overflow:hidden; }
   .fund-bar-fill { height:100%; border-radius:100px; }
 
   /* ─── IMPACT ─── */
-  .impact-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:1.5rem; margin-top:3rem; }
+  .impact-section { background:var(--bg); }
+  .impact-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:1.25rem; margin-top:3rem; }
   .impact-card {
-    background:var(--card); border:1px solid var(--card-border);
-    border-radius:14px; padding:1.75rem; text-align:center;
+    background:var(--white); border:1px solid var(--border);
+    border-radius:var(--radius-lg); padding:1.75rem; text-align:center;
+    transition:all .2s;
   }
-  .impact-icon { font-size:2rem; margin-bottom:0.75rem; }
-  .impact-title { font-family:'Sora',sans-serif; font-weight:700; font-size:0.95rem; margin-bottom:0.5rem; }
-  .impact-desc { font-size:0.82rem; color:var(--slate-light); line-height:1.6; }
-  .sdg-row { display:flex; gap:0.5rem; justify-content:center; margin-top:2.5rem; }
-  .sdg-pill {
-    font-size:0.78rem; font-weight:700; padding:0.4rem 1rem; border-radius:100px;
-    display:flex; align-items:center; gap:0.4rem;
-  }
-  .sdg-4 { background:rgba(239,68,68,0.12); color:#EF4444; border:1px solid rgba(239,68,68,0.25); }
-  .sdg-8 { background:rgba(245,166,35,0.12); color:var(--amber); border:1px solid rgba(245,166,35,0.25); }
-  .sdg-10 { background:rgba(139,92,246,0.12); color:var(--purple); border:1px solid rgba(139,92,246,0.25); }
+  .impact-card:hover { box-shadow:var(--shadow-md); transform:translateY(-3px); }
+  .impact-icon-wrap { width:52px; height:52px; border-radius:var(--radius-md); background:var(--brand-dim); display:flex; align-items:center; justify-content:center; font-size:1.4rem; margin:0 auto 1rem; }
+  .impact-title { font-family:'Plus Jakarta Sans',sans-serif; font-weight:700; font-size:0.95rem; margin-bottom:0.5rem; color:var(--text-primary); }
+  .impact-desc { font-size:0.82rem; color:var(--text-secondary); line-height:1.65; }
+  .sdg-row { display:flex; gap:0.75rem; justify-content:center; margin-top:2.5rem; flex-wrap:wrap; }
+  .sdg-pill { font-size:0.78rem; font-weight:700; padding:0.45rem 1.1rem; border-radius:100px; display:flex; align-items:center; gap:0.4rem; }
+  .sdg-4 { background:#FEE2E2; color:var(--danger); border:1px solid rgba(220,38,38,0.2); }
+  .sdg-8 { background:var(--amber-light); color:var(--amber); border:1px solid rgba(232,146,10,0.25); }
+  .sdg-10 { background:var(--purple-light); color:var(--purple); border:1px solid rgba(109,68,192,0.2); }
 
-  /* ─── CTA ─── */
+  /* ─── INVESTORS ─── */
+  .investor-section { background:var(--white); }
+  .investor-grid { display:grid; grid-template-columns:1.15fr 0.85fr; gap:3.5rem; align-items:start; }
+  .investor-points { display:flex; flex-direction:column; gap:1.25rem; margin:2rem 0; }
+  .investor-point { border-left:3px solid var(--brand); padding:0.25rem 0 0.25rem 1.25rem; }
+  .investor-point-title { font-weight:700; font-size:0.92rem; margin-bottom:0.25rem; color:var(--text-primary); }
+  .investor-point-desc { font-size:0.82rem; color:var(--text-secondary); line-height:1.65; }
+  .investor-actions { display:flex; gap:0.75rem; flex-wrap:wrap; }
+  .investor-card { background:var(--text-primary); border-radius:var(--radius-xl); padding:2rem; color:#fff; }
+  .investor-card-label { font-size:0.68rem; font-weight:700; letter-spacing:0.1em; text-transform:uppercase; color:rgba(255,255,255,0.5); margin-bottom:0.5rem; }
+  .investor-card-amount { font-family:'Plus Jakarta Sans',sans-serif; font-weight:800; font-size:2.8rem; color:#fff; line-height:1; }
+  .investor-card-amount span { font-size:1.2rem; color:rgba(255,255,255,0.65); font-weight:600; }
+  .investor-card-sub { font-size:0.82rem; color:rgba(255,255,255,0.55); margin-top:0.6rem; line-height:1.65; }
+  .investor-card-divider { height:1px; background:rgba(255,255,255,0.1); margin:1.5rem 0; }
+  .investor-stat-row { display:grid; grid-template-columns:repeat(3,1fr); gap:0.75rem; }
+  .investor-stat-val { font-family:'Plus Jakarta Sans',sans-serif; font-weight:800; font-size:1.25rem; color:#fff; }
+  .investor-stat-label { font-size:0.66rem; color:rgba(255,255,255,0.45); margin-top:0.25rem; line-height:1.4; }
+  .investor-mini-bar { display:flex; justify-content:space-between; gap:1rem; font-size:0.8rem; padding:0.6rem 0; border-bottom:1px solid rgba(255,255,255,0.08); color:rgba(255,255,255,0.6); }
+  .investor-mini-bar:last-child { border-bottom:none; }
+  .investor-mini-bar strong { color:#93C5FD; flex-shrink:0; }
+
+  /* ─── CTA SECTION ─── */
   .cta-section {
-    background:linear-gradient(135deg, var(--navy-mid) 0%, var(--navy) 100%);
-    text-align:center; padding:6rem 5%;
-    border-top:1px solid rgba(0,194,184,0.1);
+    background:linear-gradient(135deg, var(--text-primary) 0%, #1a3875 100%);
+    padding:6rem 5%; text-align:center; position:relative; overflow:hidden;
   }
-  .cta-section h2 { font-family:'Sora',sans-serif; font-size:clamp(1.8rem,3vw,2.6rem); font-weight:800; letter-spacing:-0.02em; margin-bottom:1rem; }
-  .cta-section p { color:var(--slate-light); font-size:1rem; line-height:1.7; max-width:520px; margin:0 auto 2rem; }
-  .cta-buttons { display:flex; gap:1rem; justify-content:center; flex-wrap:wrap; }
+  .cta-section::before {
+    content:''; position:absolute; inset:0;
+    background:url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23ffffff' fill-opacity='0.025'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+  }
+  .cta-inner { max-width:800px; margin:0 auto; position:relative; z-index:1; }
+  .cta-eyebrow { font-size:0.7rem; font-weight:700; letter-spacing:0.12em; text-transform:uppercase; color:#93C5FD; margin-bottom:1.25rem; display:block; }
+  .cta-section h2 { font-family:'Plus Jakarta Sans',sans-serif; font-size:clamp(1.9rem,3.5vw,3rem); font-weight:800; letter-spacing:-0.025em; color:#fff; line-height:1.15; margin-bottom:1rem; }
+  .cta-section p { color:rgba(255,255,255,0.65); font-size:1.05rem; line-height:1.7; margin-bottom:2rem; }
+  .cta-buttons { display:flex; gap:0.75rem; flex-wrap:wrap; justify-content:center; }
+  .btn-white { background:#fff; color:var(--brand); border:none; padding:0.85rem 1.75rem; border-radius:var(--radius-sm); font-family:'Inter',sans-serif; font-weight:700; font-size:0.9rem; cursor:pointer; transition:all .2s; }
+  .btn-white:hover { background:rgba(255,255,255,0.9); transform:translateY(-2px); box-shadow:0 8px 24px rgba(0,0,0,0.2); }
+  .btn-ghost { background:transparent; color:#fff; border:1.5px solid rgba(255,255,255,0.3); padding:0.85rem 1.75rem; border-radius:var(--radius-sm); font-family:'Inter',sans-serif; font-weight:600; font-size:0.9rem; cursor:pointer; transition:all .2s; }
+  .btn-ghost:hover { background:rgba(255,255,255,0.1); border-color:rgba(255,255,255,0.6); }
 
   /* ─── FOOTER ─── */
-  footer {
-    background:var(--bg-dark);
-    border-top:1px solid rgba(255,255,255,0.07);
-    padding:2rem 5%; text-align:center;
-    font-size:0.78rem; color:var(--slate-light);
+  footer { background:var(--bg); border-top:1px solid var(--border); padding:3rem 5% 2rem; }
+  .footer-inner { display:grid; grid-template-columns:1.8fr 1fr 1fr 1fr; gap:3rem; max-width:1200px; margin:0 auto 2.5rem; }
+  .footer-logo { font-family:'Plus Jakarta Sans',sans-serif; font-weight:800; font-size:1.1rem; color:var(--text-primary); margin-bottom:0.75rem; letter-spacing:-0.015em; }
+  .footer-tagline { font-size:0.83rem; color:var(--text-muted); line-height:1.65; max-width:280px; }
+  .footer-heading { font-size:0.72rem; font-weight:700; text-transform:uppercase; letter-spacing:0.1em; color:var(--text-muted); margin-bottom:1rem; }
+  .footer-col { display:flex; flex-direction:column; gap:0.6rem; }
+  .footer-col a { font-size:0.85rem; color:var(--text-secondary); text-decoration:none; transition:color .15s; font-weight:500; }
+  .footer-col a:hover { color:var(--brand); }
+  .footer-col span { font-size:0.85rem; color:var(--text-muted); }
+  .footer-bottom { max-width:1200px; margin:0 auto; padding-top:1.5rem; border-top:1px solid var(--border); font-size:0.78rem; color:var(--text-muted); text-align:center; }
+
+  /* ─── MODAL ─── */
+  .modal-overlay {
+    position:fixed; inset:0; background:rgba(13,27,62,0.5); backdrop-filter:blur(8px);
+    display:none; align-items:center; justify-content:center; z-index:1000; padding:1.5rem;
   }
-  .footer-logo { font-family:'Sora',sans-serif; font-weight:800; color:var(--teal); font-size:1rem; margin-bottom:0.5rem; }
+  .modal-overlay.open { display:flex; }
+  .modal-box {
+    background:var(--white); border:1px solid var(--border); border-radius:var(--radius-xl);
+    padding:2.25rem; max-width:460px; width:100%; max-height:90vh; overflow-y:auto;
+    position:relative; box-shadow:var(--shadow-xl); animation:modal-in .25s ease;
+  }
+  @keyframes modal-in { from { opacity:0; transform:translateY(12px) scale(0.98); } to { opacity:1; transform:translateY(0) scale(1); } }
+  .modal-close {
+    position:absolute; top:1.1rem; right:1.1rem; width:32px; height:32px; border-radius:var(--radius-sm);
+    border:1px solid var(--border); background:var(--bg); color:var(--text-muted);
+    cursor:pointer; font-size:0.85rem; transition:all .2s; line-height:1;
+  }
+  .modal-close:hover { color:var(--brand); border-color:var(--brand); background:var(--brand-dim); }
+  .modal-tabs { display:flex; gap:0.3rem; margin-bottom:1.75rem; background:var(--bg); padding:0.3rem; border-radius:var(--radius-md); border:1px solid var(--border); }
+  .modal-tab {
+    flex:1; padding:0.5rem 0.4rem; border-radius:var(--radius-sm);
+    border:none; background:transparent; color:var(--text-muted);
+    font-family:'Inter',sans-serif; font-weight:600; font-size:0.75rem; cursor:pointer; transition:all .15s;
+  }
+  .modal-tab.active { background:var(--white); color:var(--brand); box-shadow:var(--shadow-sm); }
+  .modal-tab:hover:not(.active) { color:var(--text-secondary); }
+  .modal-eyebrow { font-size:0.68rem; font-weight:700; letter-spacing:0.1em; text-transform:uppercase; color:var(--brand); margin-bottom:0.5rem; }
+  .modal-title { font-family:'Plus Jakarta Sans',sans-serif; font-weight:800; font-size:1.3rem; margin-bottom:0.5rem; letter-spacing:-0.015em; color:var(--text-primary); }
+  .modal-sub { font-size:0.85rem; color:var(--text-secondary); line-height:1.65; margin-bottom:1.5rem; }
+  .form-group { margin-bottom:1rem; }
+  .form-label { display:block; font-size:0.75rem; font-weight:600; color:var(--text-secondary); margin-bottom:0.4rem; }
+  .form-input, .form-select, .form-textarea {
+    width:100%; background:var(--bg); border:1.5px solid var(--border); border-radius:var(--radius-sm);
+    padding:0.65rem 0.9rem; color:var(--text-primary); font-family:'Inter',sans-serif; font-size:0.875rem; transition:all .2s;
+  }
+  .form-input:focus, .form-select:focus, .form-textarea:focus { outline:none; border-color:var(--brand); background:var(--white); box-shadow:0 0 0 3px rgba(0,87,255,0.08); }
+  .form-textarea { resize:vertical; min-height:80px; }
+  .form-submit {
+    width:100%; background:var(--brand); color:#fff; border:none; padding:0.85rem; border-radius:var(--radius-sm);
+    font-family:'Inter',sans-serif; font-weight:700; font-size:0.92rem; cursor:pointer; margin-top:0.5rem; transition:all .2s;
+  }
+  .form-submit:hover { background:var(--brand-mid); transform:translateY(-1px); box-shadow:0 4px 12px rgba(0,87,255,0.25); }
+  .modal-disclaimer { font-size:0.7rem; color:var(--text-muted); text-align:center; margin-top:0.75rem; line-height:1.5; }
+  .modal-success-icon { width:52px; height:52px; border-radius:50%; background:var(--success-light); color:var(--success); display:flex; align-items:center; justify-content:center; font-size:1.5rem; margin:0 auto 1.25rem; }
 
   /* ─── RESPONSIVE ─── */
-  @media (max-width:900px) {
-    .hero-grid, .problem-grid, .features-grid, .model-grid, .impact-grid, .financial-grid { grid-template-columns:1fr; }
+  @media (max-width:1024px) {
+    .features-grid { grid-template-columns:repeat(2,1fr); }
+    .investor-grid { grid-template-columns:1fr; }
+    .impact-grid { grid-template-columns:repeat(2,1fr); }
+  }
+  @media (max-width:768px) {
+    .nav-links { display:none; flex-direction:column; position:fixed; top:68px; left:0; right:0; background:var(--white); border-bottom:1px solid var(--border); padding:1rem 5%; gap:0.25rem; box-shadow:var(--shadow-md); }
+    .nav-links.open { display:flex; z-index:150; }
+    .nav-toggle { display:flex; }
+    .hero { padding:6rem 5% 3rem; }
+    .hero-grid { grid-template-columns:1fr; gap:2.5rem; }
+    .hero::before { display:none; }
+    .problem-grid { grid-template-columns:1fr; gap:2rem; }
+    .features-grid { grid-template-columns:1fr; }
+    .financial-grid { grid-template-columns:1fr; }
+    .model-grid { grid-template-columns:1fr; }
+    .impact-grid { grid-template-columns:1fr; }
     .dash-layout { grid-template-columns:1fr; }
     .dash-sidebar { display:none; }
-    .chart-row, .metric-row { grid-template-columns:1fr; }
-    .hero-stats { flex-wrap:wrap; gap:1.5rem; }
-    .float-notif { display:none; }
+    .metric-row { grid-template-columns:1fr; }
+    .chart-row { grid-template-columns:1fr; }
+    .footer-inner { grid-template-columns:1fr 1fr; }
+    .tab-row { flex-wrap:wrap; }
+    .hero-stats { gap:1.5rem; }
+    .investor-card { margin-top:2rem; }
+    .cta-buttons { flex-direction:column; align-items:stretch; }
+    .btn-white, .btn-ghost { text-align:center; }
+  }
+  @media (max-width:480px) {
+    .footer-inner { grid-template-columns:1fr; }
+    .investor-stat-row { grid-template-columns:repeat(3,1fr); }
+    .tab-btn { padding:0.5rem 0.9rem; font-size:0.8rem; }
+    .hero-stats { flex-wrap:wrap; }
+    .sdg-row { flex-direction:column; align-items:center; }
   }
 </style>
 </head>
 <body>
 
-<!-- NAV -->
+<!-- ─── NAV ─── -->
 <nav>
-  <a href="#" class="nav-logo">Career<span>Mark</span></a>
-  <ul class="nav-links">
+  <a href="#home" class="nav-logo">
+    <div class="nav-logo-mark">CM</div>
+    Career<span>Mark</span>
+  </a>
+  <ul class="nav-links" id="navLinks">
     <li><a href="#problem">Problem</a></li>
     <li><a href="#solution">Solution</a></li>
-    <li><a href="#dashboard">Dashboard</a></li>
-    <li><a href="#model">Model</a></li>
+    <li><a href="#dashboard">Platforms</a></li>
+    <li><a href="#model">Business Model</a></li>
+    <li><a href="#investors">Investors</a></li>
     <li><a href="#impact">Impact</a></li>
+    <li><a href="#contact">Contact</a></li>
   </ul>
-  <button class="nav-cta">Get Early Access</button>
+  <div class="nav-right">
+    <button class="nav-cta" onclick="openModal('student')">Get Early Access</button>
+    <button class="nav-toggle" id="navToggle" aria-label="Open menu" onclick="toggleNav()">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
 </nav>
 
-<!-- HERO -->
+<!-- ─── HERO ─── -->
 <section class="hero" id="home">
-  <div class="hero-bg"></div>
   <div class="hero-grid">
     <div class="hero-left">
       <div class="hero-eyebrow">Bangladesh's Employability Platform</div>
       <h1>Turn Your Degree Into a<br><span class="accent">Verified Career Identity</span></h1>
-      <p>CareerMark Bangladesh bridges the gap between academic records and real-world employability. One verified profile. Every skill, experience, and achievement that matters.</p>
+      <p>CareerMark Bangladesh bridges the gap between academic records and real-world employability. One verified profile. Every skill, experience, and achievement that matters — trusted by students, universities, and employers.</p>
       <div class="hero-actions">
-        <a href="#dashboard" class="btn-primary">Explore Dashboard</a>
-        <a href="#model" class="btn-secondary">View Business Model</a>
+        <a href="#dashboard" class="btn-primary">Explore the Platform</a>
+        <button class="btn-secondary" onclick="openModal('student')">Get Early Access</button>
       </div>
       <div class="hero-stats">
         <div class="stat-item">
@@ -464,8 +648,8 @@
         <div class="profile-card-header">
           <div class="avatar">SR</div>
           <div>
-            <div class="profile-name">Saima Rahman</div>
-            <div class="profile-sub">BBA, University of Chittagong · 2025</div>
+            <div class="profile-name">Saydur Rahman</div>
+            <div class="profile-sub">BBA · University of Chittagong · 2025</div>
           </div>
         </div>
         <div class="emp-index">
@@ -498,14 +682,14 @@
           </div>
         </div>
         <div class="verified-badges">
-          <span class="badge badge-teal">✓ Internship Verified</span>
+          <span class="badge badge-blue">✓ Internship Verified</span>
           <span class="badge badge-amber">★ Leadership Award</span>
           <span class="badge badge-purple">🎓 CGPA 3.7</span>
         </div>
       </div>
       <div class="float-notif">
         <div class="notif-icon">✉️</div>
-        <div class="notif-text">
+        <div>
           <div class="notif-title">Interview Request</div>
           <div class="notif-sub">BRAC Bank · just now</div>
         </div>
@@ -514,13 +698,27 @@
   </div>
 </section>
 
-<!-- PROBLEM -->
+<!-- ─── TRUST BAR ─── -->
+<div class="trust-bar">
+  <div class="trust-inner">
+    <span class="trust-label">Pilot launching with</span>
+    <div class="trust-logos">
+      <span class="trust-logo">University of Chittagong</span>
+      <span class="trust-logo">CUET</span>
+      <span class="trust-logo">Premier University</span>
+      <span class="trust-logo">BGC Trust University</span>
+      <span class="trust-logo">Port City International University</span>
+    </div>
+  </div>
+</div>
+
+<!-- ─── PROBLEM ─── -->
 <section class="problem-section" id="problem">
   <div class="section-inner">
     <div class="problem-grid">
       <div>
-        <div class="section-eyebrow">The Problem</div>
-        <h2 class="section-title">Graduates Exist. Job-Ready Proof Doesn't.</h2>
+        <span class="section-eyebrow">The Problem</span>
+        <h2 class="section-title">Graduates Exist.<br>Job-Ready Proof Doesn't.</h2>
         <p class="section-sub">Bangladesh produces thousands of graduates annually, yet employers consistently struggle to identify candidates who are truly work-ready. The gap isn't talent — it's visibility.</p>
         <div class="problem-points">
           <div class="problem-point">
@@ -555,53 +753,53 @@
       </div>
       <div class="gap-visual">
         <div class="gap-stat">47%</div>
-        <div class="gap-stat-label">of Bangladeshi graduates report difficulty finding relevant employment within 1 year</div>
+        <div class="gap-stat-label">of Bangladeshi graduates report difficulty finding<br>relevant employment within 1 year</div>
         <div class="funnel">
           <div class="funnel-row funnel-1"><span>🎓 Graduates Annually</span><span class="funnel-count">~500,000</span></div>
           <div class="funnel-row funnel-2"><span>📋 Apply to Relevant Jobs</span><span class="funnel-count">~280,000</span></div>
           <div class="funnel-row funnel-3"><span>✅ Get Shortlisted</span><span class="funnel-count">~90,000</span></div>
           <div class="funnel-row funnel-4"><span>💼 Placed Within 12 Months</span><span class="funnel-count">~50,000</span></div>
         </div>
-        <div style="margin-top:1.5rem; font-size:0.75rem; color:var(--slate-light);">The talent pipeline leaks at every stage — CareerMark plugs the gap.</div>
+        <div style="margin-top:1.5rem; font-size:0.75rem; color:var(--text-muted); line-height:1.6;">The talent pipeline leaks at every stage — CareerMark is built to close that gap.</div>
       </div>
     </div>
   </div>
 </section>
 
-<!-- SOLUTION / FEATURES -->
-<section id="solution">
+<!-- ─── SOLUTION / FEATURES ─── -->
+<section class="features-section" id="solution">
   <div class="section-inner">
-    <div class="section-eyebrow">The Solution</div>
-    <h2 class="section-title">One Verified Profile. Every Stakeholder Served.</h2>
+    <span class="section-eyebrow">The Solution</span>
+    <h2 class="section-title">One Verified Profile.<br>Every Stakeholder Served.</h2>
     <p class="section-sub">CareerMark Bangladesh is not a job board — it's a verified employability ecosystem that creates value for students, universities, and employers simultaneously.</p>
     <div class="features-grid">
       <div class="feature-card">
-        <div class="feature-icon">🪪</div>
+        <div class="feature-icon-wrap">🪪</div>
         <div class="feature-title">Digital Skill Passport</div>
         <div class="feature-desc">Each student receives a structured digital profile documenting academic records, projects, internships, volunteering, competitions, and certifications — all in one verified place.</div>
       </div>
       <div class="feature-card">
-        <div class="feature-icon">📊</div>
+        <div class="feature-icon-wrap">📊</div>
         <div class="feature-title">Employability Index™</div>
         <div class="feature-desc">An evidence-based score assessing communication, leadership, problem-solving, collaboration, digital skills, and initiative — giving employers a fast signal of candidate quality.</div>
       </div>
       <div class="feature-card">
-        <div class="feature-icon">🤖</div>
+        <div class="feature-icon-wrap">🤖</div>
         <div class="feature-title">AI Career Advisor</div>
-        <div class="feature-desc">Students receive personalized guidance on skills gaps, career paths, and profile improvement areas through an AI-supported career coaching tool.</div>
+        <div class="feature-desc">Students receive personalized guidance on skills gaps, career paths, and profile improvement through an AI-supported career coaching tool built for the Bangladeshi market.</div>
       </div>
       <div class="feature-card">
-        <div class="feature-icon">🔍</div>
+        <div class="feature-icon-wrap">🔍</div>
         <div class="feature-title">Employer Discovery Engine</div>
-        <div class="feature-desc">Companies search and filter a verified talent pool by skills, score, institution, industry interest, and experience — replacing slow CV-based screening.</div>
+        <div class="feature-desc">Companies search and filter a verified talent pool by skills, score, institution, industry interest, and experience — replacing slow, inefficient CV-based screening.</div>
       </div>
       <div class="feature-card">
-        <div class="feature-icon">🏛️</div>
+        <div class="feature-icon-wrap">🏛️</div>
         <div class="feature-title">University Analytics Dashboard</div>
         <div class="feature-desc">Institutions track graduate employability progress, placement trends, and career center performance with structured real-time analytics and outcome reporting.</div>
       </div>
       <div class="feature-card">
-        <div class="feature-icon">🌐</div>
+        <div class="feature-icon-wrap">🌐</div>
         <div class="feature-title">Opportunity Marketplace</div>
         <div class="feature-desc">A curated hub for internships, competitions, volunteer roles, part-time jobs, corporate challenges, and graduate programs — matched to each student's verified profile.</div>
       </div>
@@ -609,14 +807,14 @@
   </div>
 </section>
 
-<!-- DASHBOARD -->
+<!-- ─── DASHBOARD ─── -->
 <section class="dashboard-section" id="dashboard">
   <div class="section-inner">
-    <div class="section-eyebrow">Live Dashboard Preview</div>
+    <span class="section-eyebrow">Live Dashboard Preview</span>
     <h2 class="section-title">Three Platforms. One Ecosystem.</h2>
     <p class="section-sub">Each stakeholder gets a purpose-built dashboard. See what students, employers, and universities experience on CareerMark.</p>
 
-    <div class="tab-row" style="margin-top:2rem;">
+    <div class="tab-row">
       <button class="tab-btn active" onclick="switchTab('student')">🎓 Student View</button>
       <button class="tab-btn" onclick="switchTab('employer')">🏢 Employer View</button>
       <button class="tab-btn" onclick="switchTab('university')">🏛️ University View</button>
@@ -626,7 +824,7 @@
     <div class="tab-panel active" id="tab-student">
       <div class="dash-layout">
         <div class="dash-sidebar">
-          <div class="dash-brand">CareerMark</div>
+          <div class="dash-brand">Career<span>Mark</span></div>
           <div class="sidebar-nav">
             <div class="sidebar-item active"><span class="si-icon">📊</span> My Dashboard</div>
             <div class="sidebar-item"><span class="si-icon">🪪</span> My Profile</div>
@@ -639,13 +837,13 @@
         </div>
         <div class="dash-content">
           <div class="dash-header">
-            <div class="dash-title">Welcome back, Saima 👋</div>
+            <div class="dash-title">Welcome back, Saydur</div>
             <div class="dash-date">June 2026 · Chittagong</div>
           </div>
           <div class="metric-row">
             <div class="metric-card">
               <div class="metric-label">Employability Index</div>
-              <div class="metric-val teal">84</div>
+              <div class="metric-val blue">84</div>
               <div class="metric-change">↑ +6 this month</div>
             </div>
             <div class="metric-card">
@@ -662,17 +860,17 @@
           <div class="chart-row">
             <div class="chart-box">
               <div class="chart-box-title">Skill Radar</div>
-              <div class="radar-wrap"><canvas id="radarChart" width="220" height="220"></canvas></div>
+              <div class="radar-wrap"><canvas id="radarChart" width="220" height="200"></canvas></div>
             </div>
             <div class="chart-box">
-              <div class="chart-box-title">Index Progress</div>
+              <div class="chart-box-title">Index Progress (Jan–Jun 2026)</div>
               <canvas id="progressChart" width="300" height="180"></canvas>
             </div>
           </div>
-          <div class="chart-box" style="margin-bottom:0;">
+          <div class="chart-box" style="margin-top:1rem;">
             <div class="chart-box-title">Recent Activity</div>
             <div class="activity-feed" style="margin-top:0.5rem;">
-              <div class="activity-item"><div class="activity-dot" style="background:var(--teal)"></div><div class="activity-text">Internship at <strong>BRAC NGO</strong> verified by institution</div><div class="activity-time">2h ago</div></div>
+              <div class="activity-item"><div class="activity-dot" style="background:var(--brand)"></div><div class="activity-text">Internship at <strong>BRAC NGO</strong> verified by institution</div><div class="activity-time">2h ago</div></div>
               <div class="activity-item"><div class="activity-dot" style="background:var(--amber)"></div><div class="activity-text">Profile viewed by <strong>BRAC Bank HR</strong></div><div class="activity-time">5h ago</div></div>
               <div class="activity-item"><div class="activity-dot" style="background:var(--purple)"></div><div class="activity-text">Completed <strong>Leadership Assessment</strong> — Score: 76</div><div class="activity-time">1d ago</div></div>
               <div class="activity-item"><div class="activity-dot" style="background:var(--success)"></div><div class="activity-text">Matched to <strong>Marketing Internship</strong> at Shajgoj</div><div class="activity-time">2d ago</div></div>
@@ -686,7 +884,7 @@
     <div class="tab-panel" id="tab-employer">
       <div class="dash-layout">
         <div class="dash-sidebar">
-          <div class="dash-brand">CareerMark</div>
+          <div class="dash-brand">Career<span>Mark</span></div>
           <div class="sidebar-nav">
             <div class="sidebar-item active"><span class="si-icon">📊</span> Overview</div>
             <div class="sidebar-item"><span class="si-icon">🔍</span> Search Talent</div>
@@ -704,7 +902,7 @@
           <div class="metric-row">
             <div class="metric-card">
               <div class="metric-label">Candidates Matched</div>
-              <div class="metric-val teal">2,184</div>
+              <div class="metric-val blue">2,184</div>
               <div class="metric-change">↑ 12% vs last month</div>
             </div>
             <div class="metric-card">
@@ -731,7 +929,7 @@
                 </tr>
               </thead>
               <tbody>
-                <tr><td>Saima Rahman</td><td>Univ. of Chittagong</td><td class="emp-score">84</td><td>Digital Skills</td><td><span class="status-pill pill-purple">Shortlisted</span></td></tr>
+                <tr><td>Saydur Rahman</td><td>Port City International University</td><td class="emp-score">84</td><td>Digital Skills</td><td><span class="status-pill pill-purple">Shortlisted</span></td></tr>
                 <tr><td>Rahim Uddin</td><td>CUET</td><td class="emp-score">81</td><td>Leadership</td><td><span class="status-pill pill-green">Interview Set</span></td></tr>
                 <tr><td>Nusrat Jahan</td><td>Premier University</td><td class="emp-score">79</td><td>Communication</td><td><span class="status-pill pill-amber">Under Review</span></td></tr>
                 <tr><td>Tariq Hassan</td><td>Univ. of Chittagong</td><td class="emp-score">77</td><td>Collaboration</td><td><span class="status-pill pill-amber">Under Review</span></td></tr>
@@ -741,7 +939,7 @@
           </div>
           <div class="chart-box">
             <div class="chart-box-title">Candidate Pool by Institution</div>
-            <canvas id="employerChart" width="400" height="140"></canvas>
+            <canvas id="employerChart" width="400" height="150"></canvas>
           </div>
         </div>
       </div>
@@ -751,7 +949,7 @@
     <div class="tab-panel" id="tab-university">
       <div class="dash-layout">
         <div class="dash-sidebar">
-          <div class="dash-brand">CareerMark</div>
+          <div class="dash-brand">Career<span>Mark</span></div>
           <div class="sidebar-nav">
             <div class="sidebar-item active"><span class="si-icon">📊</span> Overview</div>
             <div class="sidebar-item"><span class="si-icon">🎓</span> Student Progress</div>
@@ -769,7 +967,7 @@
           <div class="metric-row">
             <div class="metric-card">
               <div class="metric-label">Enrolled Students</div>
-              <div class="metric-val teal">1,847</div>
+              <div class="metric-val blue">1,847</div>
               <div class="metric-change">↑ 94% profile completion</div>
             </div>
             <div class="metric-card">
@@ -793,28 +991,33 @@
               <canvas id="placementChart" width="280" height="190"></canvas>
             </div>
           </div>
-          <div class="chart-box" style="margin-bottom:0;">
+          <div class="chart-box" style="margin-top:1rem;">
             <div class="chart-box-title">Department Employability Rankings</div>
-            <div style="margin-top:0.75rem; display:flex; flex-direction:column; gap:0.6rem;">
+            <div style="margin-top:0.85rem; display:flex; flex-direction:column; gap:0.7rem;">
               <div style="display:flex;align-items:center;gap:0.75rem;font-size:0.8rem;">
-                <span style="width:140px;color:var(--slate-light);">Computer Science</span>
-                <div style="flex:1;height:8px;background:rgba(255,255,255,0.07);border-radius:100px;overflow:hidden;"><div style="width:82%;height:100%;background:var(--teal);border-radius:100px;"></div></div>
-                <span style="color:var(--teal);font-weight:700;width:28px;">82</span>
+                <span style="width:150px;color:var(--text-muted);font-weight:500;">Computer Science</span>
+                <div style="flex:1;height:7px;background:var(--border);border-radius:100px;overflow:hidden;"><div style="width:82%;height:100%;background:var(--brand);border-radius:100px;"></div></div>
+                <span style="color:var(--brand);font-weight:800;width:28px;">82</span>
               </div>
               <div style="display:flex;align-items:center;gap:0.75rem;font-size:0.8rem;">
-                <span style="width:140px;color:var(--slate-light);">Business Administration</span>
-                <div style="flex:1;height:8px;background:rgba(255,255,255,0.07);border-radius:100px;overflow:hidden;"><div style="width:76%;height:100%;background:var(--purple);border-radius:100px;"></div></div>
-                <span style="color:var(--purple);font-weight:700;width:28px;">76</span>
+                <span style="width:150px;color:var(--text-muted);font-weight:500;">Business Administration</span>
+                <div style="flex:1;height:7px;background:var(--border);border-radius:100px;overflow:hidden;"><div style="width:76%;height:100%;background:var(--purple);border-radius:100px;"></div></div>
+                <span style="color:var(--purple);font-weight:800;width:28px;">76</span>
               </div>
               <div style="display:flex;align-items:center;gap:0.75rem;font-size:0.8rem;">
-                <span style="width:140px;color:var(--slate-light);">Economics</span>
-                <div style="flex:1;height:8px;background:rgba(255,255,255,0.07);border-radius:100px;overflow:hidden;"><div style="width:70%;height:100%;background:var(--amber);border-radius:100px;"></div></div>
-                <span style="color:var(--amber);font-weight:700;width:28px;">70</span>
+                <span style="width:150px;color:var(--text-muted);font-weight:500;">Economics</span>
+                <div style="flex:1;height:7px;background:var(--border);border-radius:100px;overflow:hidden;"><div style="width:70%;height:100%;background:var(--amber);border-radius:100px;"></div></div>
+                <span style="color:var(--amber);font-weight:800;width:28px;">70</span>
               </div>
               <div style="display:flex;align-items:center;gap:0.75rem;font-size:0.8rem;">
-                <span style="width:140px;color:var(--slate-light);">Law</span>
-                <div style="flex:1;height:8px;background:rgba(255,255,255,0.07);border-radius:100px;overflow:hidden;"><div style="width:65%;height:100%;background:#EF4444;border-radius:100px;"></div></div>
-                <span style="color:#EF4444;font-weight:700;width:28px;">65</span>
+                <span style="width:150px;color:var(--text-muted);font-weight:500;">Law</span>
+                <div style="flex:1;height:7px;background:var(--border);border-radius:100px;overflow:hidden;"><div style="width:65%;height:100%;background:var(--teal);border-radius:100px;"></div></div>
+                <span style="color:var(--teal);font-weight:800;width:28px;">65</span>
+              </div>
+              <div style="display:flex;align-items:center;gap:0.75rem;font-size:0.8rem;">
+                <span style="width:150px;color:var(--text-muted);font-weight:500;">English</span>
+                <div style="flex:1;height:7px;background:var(--border);border-radius:100px;overflow:hidden;"><div style="width:61%;height:100%;background:var(--success);border-radius:100px;"></div></div>
+                <span style="color:var(--success);font-weight:800;width:28px;">61</span>
               </div>
             </div>
           </div>
@@ -824,95 +1027,163 @@
   </div>
 </section>
 
-<!-- BUSINESS MODEL -->
-<section id="model">
+<!-- ─── BUSINESS MODEL ─── -->
+<section class="model-section" id="model">
   <div class="section-inner">
-    <div class="section-eyebrow">Business Model</div>
-    <h2 class="section-title">Multi-Stream Revenue Built for Scale</h2>
-    <p class="section-sub">CareerMark operates a freemium ecosystem where every stakeholder unlocks value before conversion to paid tiers — reducing acquisition friction while building sustainable revenue.</p>
+    <span class="section-eyebrow">Business Model</span>
+    <h2 class="section-title">Multi-Revenue, Built for Scale</h2>
+    <p class="section-sub">CareerMark operates a sustainable multi-sided revenue model — generating income from students, universities, employers, and sponsoring organizations simultaneously.</p>
     <div class="model-grid">
       <div class="model-card">
         <div class="model-card-top">
-          <div class="model-stream">🎓 Student Premium</div>
+          <div style="display:flex;align-items:center;gap:0.75rem;">
+            <div style="font-size:1.4rem;">🎓</div>
+            <div class="model-stream">Student Premium</div>
+          </div>
           <div class="model-buyer">Students</div>
         </div>
-        <div class="model-desc">Free basic profile and portfolio creation for all. Premium tier unlocks deep analytics, AI coaching sessions, profile boosting, and career path recommendations.</div>
-        <div style="font-size:0.78rem; color:var(--teal); font-weight:600;">Low barrier → high conversion potential</div>
+        <div class="model-desc">Free basic access for profile creation and portfolio building. Premium tier unlocks advanced analytics, AI coaching sessions, and profile visibility boosts to top employers.</div>
       </div>
       <div class="model-card">
         <div class="model-card-top">
-          <div class="model-stream">🏛️ University Subscriptions</div>
-          <div class="model-buyer">Institutions</div>
+          <div style="display:flex;align-items:center;gap:0.75rem;">
+            <div style="font-size:1.4rem;">🏛️</div>
+            <div class="model-stream">University Subscriptions</div>
+          </div>
+          <div class="model-buyer">Universities</div>
         </div>
-        <div class="model-desc">Annual institutional subscriptions give career centers access to employability dashboards, placement analytics, outcome reporting tools, and employer linkage features.</div>
-        <div style="font-size:0.78rem; color:var(--amber); font-weight:600;">Predictable recurring revenue</div>
+        <div class="model-desc">Institutions pay an annual fee for access to the employability dashboard, graduate outcome reporting, placement trend analytics, and career center tools.</div>
       </div>
       <div class="model-card">
         <div class="model-card-top">
-          <div class="model-stream">🏢 Employer Access</div>
-          <div class="model-buyer">Companies</div>
+          <div style="display:flex;align-items:center;gap:0.75rem;">
+            <div style="font-size:1.4rem;">🏢</div>
+            <div class="model-stream">Employer Access</div>
+          </div>
+          <div class="model-buyer">Employers</div>
         </div>
-        <div class="model-desc">Employers pay for access to a searchable, verified talent pool with skill-based filters, portfolio review tools, candidate tracking, and talent campaign management.</div>
-        <div style="font-size:0.78rem; color:var(--purple); font-weight:600;">High-value B2B subscription</div>
+        <div class="model-desc">Companies subscribe for access to a searchable, verified candidate pool — filtering by skills, Employability Index, institution, industry interest, and experience.</div>
       </div>
       <div class="model-card">
         <div class="model-card-top">
-          <div class="model-stream">🎯 Sponsored Programs</div>
-          <div class="model-buyer">Corporates & NGOs</div>
+          <div style="display:flex;align-items:center;gap:0.75rem;">
+            <div style="font-size:1.4rem;">🤝</div>
+            <div class="model-stream">Sponsored Programs</div>
+          </div>
+          <div class="model-buyer">Corporates / NGOs</div>
         </div>
-        <div class="model-desc">Organizations sponsor branded challenges, internship drives, competitions, and youth engagement campaigns — reaching verified student talent at scale.</div>
-        <div style="font-size:0.78rem; color:var(--success); font-weight:600;">Partnership & brand revenue</div>
+        <div class="model-desc">Organizations sponsor branded challenges, internship drives, and youth engagement campaigns — reaching a verified student audience with measurable engagement metrics.</div>
+      </div>
+      <div class="model-card">
+        <div class="model-card-top">
+          <div style="display:flex;align-items:center;gap:0.75rem;">
+            <div style="font-size:1.4rem;">🏅</div>
+            <div class="model-stream">Certification Revenue</div>
+          </div>
+          <div class="model-buyer">Students / Partners</div>
+        </div>
+        <div class="model-desc">Paid industry-aligned assessments, verified skill badges, and certification programs that add credentialed value to student profiles and employer pipelines.</div>
+      </div>
+      <div class="model-card" style="background:var(--brand-dim);border-color:rgba(0,87,255,0.2);">
+        <div class="model-card-top">
+          <div style="display:flex;align-items:center;gap:0.75rem;">
+            <div style="font-size:1.4rem;">📈</div>
+            <div class="model-stream">Why It Works</div>
+          </div>
+        </div>
+        <div class="model-desc">Five diversified revenue streams reduce dependence on any single buyer group. Freemium drives adoption; institutional subscriptions drive stability; sponsorships drive upside.</div>
       </div>
     </div>
   </div>
 </section>
 
-<!-- ROADMAP -->
+<!-- ─── ROADMAP ─── -->
 <section class="roadmap-section" id="roadmap">
   <div class="section-inner">
     <div style="display:grid;grid-template-columns:1fr 1fr;gap:4rem;align-items:start;">
       <div>
-        <div class="section-eyebrow">Implementation Roadmap</div>
-        <h2 class="section-title">From Pilot to National Standard</h2>
-        <p class="section-sub">A phased, evidence-driven approach starting with Chattogram universities and scaling to 100,000 students nationwide over 36 months.</p>
+        <span class="section-eyebrow">Implementation Roadmap</span>
+        <h2 class="section-title">Pilot to National Scale in 36 Months</h2>
+        <p class="section-sub">A structured, milestone-driven path from Chattogram pilot to national employability infrastructure — with clear revenue targets at each stage.</p>
+        <div class="roadmap-track">
+          <div class="roadmap-item">
+            <div class="roadmap-dot"></div>
+            <div class="roadmap-phase">Phase 1 · 0–6 Months</div>
+            <div class="roadmap-title">MVP Launch & Pilot</div>
+            <div class="roadmap-desc">Build and launch the minimum viable platform with core verification and profile features. Pilot across Chattogram universities. Target 5,000 students and 20 employer partners.</div>
+            <span class="roadmap-tag">৳15 Lakh Revenue Projected</span>
+          </div>
+          <div class="roadmap-item">
+            <div class="roadmap-dot" style="background:var(--purple);box-shadow:0 0 0 4px rgba(109,68,192,0.15);"></div>
+            <div class="roadmap-phase" style="color:var(--purple);">Phase 2 · 6–12 Months</div>
+            <div class="roadmap-title">Validate & Iterate</div>
+            <div class="roadmap-desc">Validate usage patterns, improve verification workflows, and onboard employer partners. Refine pricing and deepen university integration across 10 institutions.</div>
+            <span class="roadmap-tag" style="background:var(--purple-light);color:var(--purple);border-color:rgba(109,68,192,0.2);">Pricing Validation</span>
+          </div>
+          <div class="roadmap-item">
+            <div class="roadmap-dot" style="background:var(--amber);box-shadow:0 0 0 4px rgba(232,146,10,0.15);"></div>
+            <div class="roadmap-phase" style="color:var(--amber);">Phase 3 · 12–24 Months</div>
+            <div class="roadmap-title">Expansion</div>
+            <div class="roadmap-desc">Expand to 25 universities and 30,000 students. Introduce stronger university reporting tools and grow employer partnerships. Launch sponsored programs as a revenue stream.</div>
+            <span class="roadmap-tag" style="background:var(--purple-light);color:var(--purple);border-color:rgba(109,68,192,0.2);">৳90 Lakh Revenue Projected</span>
+          </div>
+          <div class="roadmap-item" style="margin-bottom:0;">
+            <div class="roadmap-dot" style="background:var(--success);box-shadow:0 0 0 4px rgba(20,160,92,0.15);"></div>
+            <div class="roadmap-phase" style="color:var(--success);">Phase 4 · 24–36 Months</div>
+            <div class="roadmap-title">National Scale</div>
+            <div class="roadmap-desc">Scale to 100,000 students and 500+ employer organizations. Establish CareerMark as Bangladesh's trusted national employability infrastructure.</div>
+            <span class="roadmap-tag" style="background:var(--success-light);color:var(--success);border-color:rgba(20,160,92,0.2);">৳3.5 Crore Revenue Projected</span>
+          </div>
+        </div>
       </div>
-      <div class="roadmap-track">
-        <div class="roadmap-item">
-          <div class="roadmap-dot"></div>
-          <div class="roadmap-phase">Phase 1 · 0–6 Months</div>
-          <div class="roadmap-title">Build MVP & Launch Pilot</div>
-          <div class="roadmap-desc">Launch core verification and profile features. Pilot in Chattogram universities. Target 5,000 students and 20 employer partners.</div>
-          <span class="roadmap-tag">৳15L Revenue Projected</span>
+      <div style="display:flex;flex-direction:column;gap:1.5rem;padding-top:4rem;">
+        <div style="background:var(--white);border:1px solid var(--border);border-radius:var(--radius-lg);padding:1.5rem;box-shadow:var(--shadow-sm);">
+          <div style="font-size:0.68rem;font-weight:700;letter-spacing:0.1em;text-transform:uppercase;color:var(--text-muted);margin-bottom:1rem;">Go-to-Market Strategy</div>
+          <div style="display:flex;flex-direction:column;gap:0.6rem;">
+            <div style="display:flex;gap:0.75rem;font-size:0.82rem;color:var(--text-secondary);align-items:flex-start;">
+              <span style="color:var(--brand);font-weight:700;flex-shrink:0;">01</span>
+              <span>Launch pilot at Chattogram universities with campus ambassadors from student clubs</span>
+            </div>
+            <div style="display:flex;gap:0.75rem;font-size:0.82rem;color:var(--text-secondary);align-items:flex-start;">
+              <span style="color:var(--brand);font-weight:700;flex-shrink:0;">02</span>
+              <span>Run free CV, interview, and career readiness workshops to drive adoption</span>
+            </div>
+            <div style="display:flex;gap:0.75rem;font-size:0.82rem;color:var(--text-secondary);align-items:flex-start;">
+              <span style="color:var(--brand);font-weight:700;flex-shrink:0;">03</span>
+              <span>Partner with career centers, departments, and alumni networks</span>
+            </div>
+            <div style="display:flex;gap:0.75rem;font-size:0.82sm;color:var(--text-secondary);align-items:flex-start;">
+              <span style="color:var(--brand);font-weight:700;flex-shrink:0;">04</span>
+              <span>Offer employers free pilot access to demonstrate hiring efficiency before paid conversion</span>
+            </div>
+          </div>
         </div>
-        <div class="roadmap-item">
-          <div class="roadmap-dot" style="background:var(--purple);box-shadow:0 0 0 4px rgba(139,92,246,0.15);"></div>
-          <div class="roadmap-phase" style="color:var(--purple);">Phase 2 · 6–12 Months</div>
-          <div class="roadmap-title">Validate & Onboard Employers</div>
-          <div class="roadmap-desc">Validate user behavior, refine verification workflows, introduce stronger university reporting tools, and deepen employer relationships.</div>
-        </div>
-        <div class="roadmap-item">
-          <div class="roadmap-dot" style="background:var(--amber);box-shadow:0 0 0 4px rgba(245,166,35,0.15);"></div>
-          <div class="roadmap-phase" style="color:var(--amber);">Phase 3 · 12–24 Months</div>
-          <div class="roadmap-title">Regional Expansion</div>
-          <div class="roadmap-desc">Expand to 25 universities. Reach 30,000 students. Introduce premium student tiers and university subscription packages.</div>
-          <span class="roadmap-tag" style="background:rgba(139,92,246,0.12);color:var(--purple);border:1px solid rgba(139,92,246,0.2);">৳90L Revenue Projected</span>
-        </div>
-        <div class="roadmap-item" style="margin-bottom:0;">
-          <div class="roadmap-dot" style="background:var(--success);box-shadow:0 0 0 4px rgba(34,197,94,0.15);"></div>
-          <div class="roadmap-phase" style="color:var(--success);">Phase 4 · 24–36 Months</div>
-          <div class="roadmap-title">National Scale</div>
-          <div class="roadmap-desc">Scale to 100,000 students and 500+ employer organizations. Establish CareerMark as Bangladesh's trusted national employability infrastructure.</div>
-          <span class="roadmap-tag" style="background:rgba(34,197,94,0.1);color:var(--success);border:1px solid rgba(34,197,94,0.2);">৳3.5 Crore Revenue Projected</span>
+        <div style="background:var(--white);border:1px solid var(--border);border-radius:var(--radius-lg);padding:1.5rem;box-shadow:var(--shadow-sm);">
+          <div style="font-size:0.68rem;font-weight:700;letter-spacing:0.1em;text-transform:uppercase;color:var(--text-muted);margin-bottom:1rem;">Competitive Positioning</div>
+          <table style="width:100%;border-collapse:collapse;font-size:0.78rem;">
+            <thead>
+              <tr style="border-bottom:1px solid var(--border);">
+                <th style="padding:0.4rem 0.5rem;text-align:left;color:var(--text-muted);font-weight:600;font-size:0.68rem;text-transform:uppercase;letter-spacing:0.06em;">Platform</th>
+                <th style="padding:0.4rem 0.5rem;text-align:left;color:var(--text-muted);font-weight:600;font-size:0.68rem;text-transform:uppercase;letter-spacing:0.06em;">Strength</th>
+                <th style="padding:0.4rem 0.5rem;text-align:left;color:var(--text-muted);font-weight:600;font-size:0.68rem;text-transform:uppercase;letter-spacing:0.06em;">Gap</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr style="border-bottom:1px solid var(--border);"><td style="padding:0.5rem;color:var(--text-secondary);">BDJobs</td><td style="padding:0.5rem;color:var(--text-secondary);">Largest job portal</td><td style="padding:0.5rem;color:var(--danger);font-size:0.72rem;">CV-only, no verification</td></tr>
+              <tr style="border-bottom:1px solid var(--border);"><td style="padding:0.5rem;color:var(--text-secondary);">LinkedIn</td><td style="padding:0.5rem;color:var(--text-secondary);">Global network</td><td style="padding:0.5rem;color:var(--danger);font-size:0.72rem;">No student achievement proof</td></tr>
+              <tr><td style="padding:0.5rem;color:var(--brand);font-weight:700;">CareerMark</td><td style="padding:0.5rem;color:var(--success);font-weight:600;">Verified profiles</td><td style="padding:0.5rem;color:var(--success);font-size:0.72rem;font-weight:600;">Category creator ✓</td></tr>
+            </tbody>
+          </table>
         </div>
       </div>
     </div>
   </div>
 </section>
 
-<!-- FINANCIALS -->
-<section id="financials">
+<!-- ─── FINANCIALS ─── -->
+<section class="financials-section" id="financials">
   <div class="section-inner">
-    <div class="section-eyebrow">Financial Plan</div>
+    <span class="section-eyebrow">Financial Plan</span>
     <h2 class="section-title">A Clear Path to Profitability</h2>
     <p class="section-sub">Conservative projections built on institutional subscriptions, employer access, and premium student conversions. Seed funding unlocks the first phase.</p>
     <div class="financial-grid">
@@ -920,9 +1191,9 @@
         <div class="fin-table">
           <div class="fin-table-header">
             <span>Projected Growth</span>
-            <span style="color:var(--teal);">3-Year Plan</span>
+            <span>3-Year Plan</span>
           </div>
-          <div class="fin-row" style="background:rgba(255,255,255,0.03);font-size:0.7rem;color:var(--slate-light);font-weight:600;letter-spacing:0.08em;text-transform:uppercase;">
+          <div class="fin-row header-row">
             <span>Year</span><span>Users</span><span>Revenue</span>
           </div>
           <div class="fin-row">
@@ -941,16 +1212,25 @@
             <span class="rev">৳3.5 Crore</span>
           </div>
         </div>
-        <div style="margin-top:1rem;background:var(--teal-dim);border:1px solid var(--card-border);border-radius:10px;padding:1rem;font-size:0.8rem;">
-          <strong style="color:var(--teal);">Seed Ask: ৳50 Lakh</strong>
-          <div style="color:var(--slate-light);margin-top:0.25rem;line-height:1.6;">Funding secures platform development, initial marketing, pilot operations, and early team formation to reach Year 1 targets.</div>
+        <div class="seed-callout">
+          <strong>Seed Ask: ৳50 Lakh</strong>
+          <div>Funding secures platform development, initial marketing, pilot operations, and early team formation to reach Year 1 targets.</div>
+        </div>
+        <div style="margin-top:1rem;padding:1rem 1.25rem;background:var(--bg);border:1px solid var(--border);border-radius:var(--radius-md);">
+          <div style="font-size:0.7rem;font-weight:700;text-transform:uppercase;letter-spacing:0.08em;color:var(--text-muted);margin-bottom:0.6rem;">Risk Mitigation</div>
+          <div style="display:flex;flex-direction:column;gap:0.5rem;">
+            <div style="font-size:0.78rem;color:var(--text-secondary);">📣 <strong style="color:var(--text-primary);">Adoption risk:</strong> Campus ambassadors, referral incentives, free workshops</div>
+            <div style="font-size:0.78rem;color:var(--text-secondary);">🏢 <strong style="color:var(--text-primary);">Employer resistance:</strong> Free pilots, measurable efficiency demonstrations</div>
+            <div style="font-size:0.78rem;color:var(--text-secondary);">✅ <strong style="color:var(--text-primary);">Verification:</strong> Structured workflows with institution-backed confirmations</div>
+            <div style="font-size:0.78rem;color:var(--text-secondary);">💰 <strong style="color:var(--text-primary);">Revenue delays:</strong> Diversified across 5 income streams</div>
+          </div>
         </div>
       </div>
       <div class="fund-breakdown">
-        <div class="fund-title">Use of Funds Breakdown</div>
+        <div class="fund-title">Use of Seed Funds (৳50 Lakh)</div>
         <div class="fund-item">
           <div class="fund-item-top"><span class="fund-item-label">Platform Development</span><span class="fund-item-pct">35%</span></div>
-          <div class="fund-bar-track"><div class="fund-bar-fill" style="width:35%;background:var(--teal);"></div></div>
+          <div class="fund-bar-track"><div class="fund-bar-fill" style="width:35%;background:var(--brand);"></div></div>
         </div>
         <div class="fund-item">
           <div class="fund-item-top"><span class="fund-item-label">Marketing & User Acquisition</span><span class="fund-item-pct">25%</span></div>
@@ -966,47 +1246,103 @@
         </div>
         <div class="fund-item" style="margin-bottom:0;">
           <div class="fund-item-top"><span class="fund-item-label">Legal & Administration</span><span class="fund-item-pct">10%</span></div>
-          <div class="fund-bar-track"><div class="fund-bar-fill" style="width:10%;background:#EF4444;"></div></div>
+          <div class="fund-bar-track"><div class="fund-bar-fill" style="width:10%;background:var(--danger);"></div></div>
         </div>
       </div>
     </div>
   </div>
 </section>
 
-<!-- IMPACT -->
-<section class="roadmap-section" id="impact">
+<!-- ─── INVESTORS ─── -->
+<section class="investor-section" id="investors">
   <div class="section-inner">
-    <div class="section-eyebrow">Social Impact</div>
+    <div class="investor-grid">
+      <div>
+        <span class="section-eyebrow">For Investors</span>
+        <h2 class="section-title">A Seed-Stage Bet on Bangladesh's Employment Infrastructure</h2>
+        <p class="section-sub">CareerMark sits between two large, underserved markets — graduate employability and verified talent discovery — with a recurring, multi-stakeholder revenue model and a clear path from pilot to national scale.</p>
+        <div class="investor-points">
+          <div class="investor-point">
+            <div class="investor-point-title">Large, structural market</div>
+            <div class="investor-point-desc">Approximately 500,000 graduates enter the Bangladeshi job market each year, alongside hundreds of universities and employers actively searching for better screening tools.</div>
+          </div>
+          <div class="investor-point">
+            <div class="investor-point-title">Category-defining position</div>
+            <div class="investor-point-desc">No incumbent — BDJobs, LinkedIn, or university career centers — currently offers verified, evidence-based employability profiles. CareerMark is first to this category in Bangladesh.</div>
+          </div>
+          <div class="investor-point">
+            <div class="investor-point-title">Diversified, recurring revenue</div>
+            <div class="investor-point-desc">Five revenue streams — student premium, university subscriptions, employer access, sponsorships, and certification fees — reduce dependence on any single buyer group.</div>
+          </div>
+          <div class="investor-point">
+            <div class="investor-point-title">Mission-aligned impact</div>
+            <div class="investor-point-desc">Direct alignment with SDG 4, 8, and 10 positions CareerMark for development-sector grants and institutional partnerships alongside commercial investment.</div>
+          </div>
+        </div>
+        <div class="investor-actions">
+          <button class="btn-primary" onclick="openModal('investor')">Request the Investor Brief</button>
+          <a href="#financials" class="btn-secondary">Review Financial Plan</a>
+        </div>
+      </div>
+      <div class="investor-card">
+        <div class="investor-card-label">Seed Funding Sought</div>
+        <div class="investor-card-amount">৳50 <span>Lakh</span></div>
+        <div class="investor-card-sub">Funds the Year 1 pilot, platform build, and go-to-market across Chattogram.</div>
+        <div class="investor-card-divider"></div>
+        <div class="investor-stat-row">
+          <div><div class="investor-stat-val">3 Yr</div><div class="investor-stat-label">to ৳3.5 Cr projected revenue</div></div>
+          <div><div class="investor-stat-val">100K</div><div class="investor-stat-label">students by Year 3</div></div>
+          <div><div class="investor-stat-val">500+</div><div class="investor-stat-label">employer partners by Year 3</div></div>
+        </div>
+        <div class="investor-card-divider"></div>
+        <div class="investor-card-label" style="margin-bottom:0.75rem;">Use of Funds</div>
+        <div>
+          <div class="investor-mini-bar"><span>Platform development</span><strong>35%</strong></div>
+          <div class="investor-mini-bar"><span>Marketing &amp; user acquisition</span><strong>25%</strong></div>
+          <div class="investor-mini-bar"><span>Operations &amp; support</span><strong>20%</strong></div>
+          <div class="investor-mini-bar"><span>Talent &amp; administration</span><strong>20%</strong></div>
+        </div>
+        <div class="investor-card-divider"></div>
+        <div style="font-size:0.72rem;color:rgba(255,255,255,0.4);line-height:1.6;">Projections are planning estimates pending pilot traction, pricing validation, and user conversion testing. Contact the founder for the full financial model.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ─── IMPACT ─── -->
+<section class="impact-section" id="impact">
+  <div class="section-inner">
+    <span class="section-eyebrow">Social Impact</span>
     <h2 class="section-title">Beyond Business — Building Bangladesh's Future</h2>
     <p class="section-sub">CareerMark's mission is economic inclusion. Every profile created, every placement made, and every skill verified contributes to a fairer, more efficient talent market for all Bangladeshis.</p>
     <div class="impact-grid">
       <div class="impact-card">
-        <div class="impact-icon">🌏</div>
+        <div class="impact-icon-wrap">🌏</div>
         <div class="impact-title">Democratize Opportunity</div>
         <div class="impact-desc">Reduce opportunity gaps between urban and non-urban students by making verified talent visible to employers everywhere in Bangladesh.</div>
       </div>
       <div class="impact-card">
-        <div class="impact-icon">🏅</div>
+        <div class="impact-icon-wrap">🏅</div>
         <div class="impact-title">Recognize Real Skills</div>
         <div class="impact-desc">Move beyond CGPA to recognize leadership, volunteering, communication, and digital competency as career-relevant achievements.</div>
       </div>
       <div class="impact-card">
-        <div class="impact-icon">📈</div>
+        <div class="impact-icon-wrap">📈</div>
         <div class="impact-title">Strengthen Universities</div>
         <div class="impact-desc">Help institutions improve graduate outcomes, demonstrate placement success, and build lasting employer relationships through data.</div>
       </div>
       <div class="impact-card">
-        <div class="impact-icon">⚡</div>
+        <div class="impact-icon-wrap">⚡</div>
         <div class="impact-title">Speed Up Hiring</div>
         <div class="impact-desc">Enable employers to recruit more efficiently and fairly — reducing bias and time-to-hire through verified, evidence-based candidate profiles.</div>
       </div>
       <div class="impact-card">
-        <div class="impact-icon">🤝</div>
+        <div class="impact-icon-wrap">🤝</div>
         <div class="impact-title">Bridge the Trust Gap</div>
         <div class="impact-desc">Build institutional trust between students, universities, and employers through a transparent, verification-first platform design.</div>
       </div>
       <div class="impact-card">
-        <div class="impact-icon">💡</div>
+        <div class="impact-icon-wrap">💡</div>
         <div class="impact-title">Fuel Inclusive Growth</div>
         <div class="impact-desc">Contribute to national economic development by connecting more Bangladeshis to meaningful employment aligned with their potential.</div>
       </div>
@@ -1019,89 +1355,131 @@
   </div>
 </section>
 
-<!-- CTA -->
-<section class="cta-section">
-  <div class="section-eyebrow" style="display:inline-block;margin-bottom:1.25rem;">Launching in Chattogram · June 2026</div>
-  <h2>Ready to Join the<br><span style="color:var(--teal);">Employability Revolution?</span></h2>
-  <p>Whether you're a student ready to prove your potential, an employer seeking verified talent, or a university looking to strengthen graduate outcomes — CareerMark Bangladesh is built for you.</p>
-  <div class="cta-buttons">
-    <button class="btn-primary">🎓 Student Sign Up — Free</button>
-    <button class="btn-secondary">🏢 Employer Early Access</button>
-    <button class="btn-secondary">🏛️ Partner University</button>
+<!-- ─── CTA ─── -->
+<section class="cta-section" id="contact">
+  <div class="cta-inner">
+    <span class="cta-eyebrow">Launching in Chattogram · June 2026</span>
+    <h2>Built for Every Stakeholder in<br>Bangladesh's Talent Pipeline</h2>
+    <p>Whether you're a student ready to prove your potential, an employer seeking verified talent, a university strengthening graduate outcomes, or an investor backing this opportunity — CareerMark Bangladesh is built for you.</p>
+    <div class="cta-buttons">
+      <button class="btn-white" onclick="openModal('student')">Student Sign-Up — Free</button>
+      <button class="btn-ghost" onclick="openModal('employer')">Employer Early Access</button>
+      <button class="btn-ghost" onclick="openModal('university')">Partner Your University</button>
+      <button class="btn-ghost" onclick="openModal('investor')">Investor Inquiry</button>
+    </div>
+    <div style="margin-top:2rem;font-size:0.78rem;color:rgba(255,255,255,0.4);">Prepared by Md Saydur Rahman · CareerMark Bangladesh · June 2026</div>
   </div>
-  <div style="margin-top:2rem;font-size:0.78rem;color:var(--slate-light);">Prepared by Md Saydur Rahman · CareerMark Bangladesh · June 2026</div>
 </section>
 
-<!-- FOOTER -->
+<!-- ─── FOOTER ─── -->
 <footer>
-  <div class="footer-logo">CareerMark Bangladesh</div>
-  <div>Transforming Degrees into Employability · Chattogram, Bangladesh</div>
+  <div class="footer-inner">
+    <div class="footer-col footer-brand">
+      <div class="footer-logo">CareerMark Bangladesh</div>
+      <p class="footer-tagline">Transforming Degrees into Employability — a verified employability ecosystem connecting students, universities, and employers across Bangladesh.</p>
+    </div>
+    <div class="footer-col">
+      <div class="footer-heading">Explore</div>
+      <a href="#problem">The Problem</a>
+      <a href="#solution">Our Solution</a>
+      <a href="#dashboard">Platforms</a>
+      <a href="#model">Business Model</a>
+      <a href="#investors">Investors</a>
+      <a href="#impact">Social Impact</a>
+    </div>
+    <div class="footer-col">
+      <div class="footer-heading">Get Involved</div>
+      <a href="javascript:void(0)" onclick="openModal('student')">Student Sign-Up</a>
+      <a href="javascript:void(0)" onclick="openModal('employer')">Employer Access</a>
+      <a href="javascript:void(0)" onclick="openModal('university')">Partner University</a>
+      <a href="javascript:void(0)" onclick="openModal('investor')">Investor Inquiry</a>
+    </div>
+    <div class="footer-col">
+      <div class="footer-heading">Contact</div>
+      <a href="mailto:hello@careermarkbd.com">hello@careermarkbd.com</a>
+      <span>Chattogram, Bangladesh</span>
+      <span>Prepared by Md Saydur Rahman</span>
+    </div>
+  </div>
+  <div class="footer-bottom">© 2026 CareerMark Bangladesh. Prepared for business idea competition submission. Figures shown are planning estimates pending pilot validation.</div>
 </footer>
+
+<!-- ─── MODAL ─── -->
+<div class="modal-overlay" id="modalOverlay" onclick="if(event.target===this) closeModal()">
+  <div class="modal-box" role="dialog" aria-modal="true">
+    <button class="modal-close" onclick="closeModal()" aria-label="Close">✕</button>
+    <div class="modal-tabs">
+      <button class="modal-tab" data-role="student" onclick="switchModalRole('student')">Student</button>
+      <button class="modal-tab" data-role="employer" onclick="switchModalRole('employer')">Employer</button>
+      <button class="modal-tab" data-role="university" onclick="switchModalRole('university')">University</button>
+      <button class="modal-tab" data-role="investor" onclick="switchModalRole('investor')">Investor</button>
+    </div>
+    <div id="modalFormView">
+      <div class="modal-eyebrow" id="modalEyebrow">For Students</div>
+      <h3 class="modal-title" id="modalTitle">Create your free profile</h3>
+      <p class="modal-sub" id="modalSub">Tell us a little about yourself and we'll notify you the moment pilot access opens in Chattogram.</p>
+      <form id="leadForm" onsubmit="submitLead(event)">
+        <div id="modalFields"></div>
+        <button type="submit" class="form-submit">Submit Request</button>
+        <div class="modal-disclaimer">By submitting, you agree to be contacted by CareerMark Bangladesh about early access.</div>
+      </form>
+    </div>
+    <div id="modalSuccessView" style="display:none;text-align:center;">
+      <div class="modal-success-icon">✓</div>
+      <h3 class="modal-title">Request received</h3>
+      <p class="modal-sub" id="modalSuccessText">Thank you — our team will reach out within 2 business days.</p>
+      <button class="btn-primary" style="width:100%;" onclick="closeModal()">Done</button>
+    </div>
+  </div>
+</div>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.0/chart.umd.min.js"></script>
 <script>
-  // Tab switching
-  function switchTab(name) {
-    document.querySelectorAll('.tab-btn').forEach((b,i) => {
-      b.classList.toggle('active', ['student','employer','university'][i] === name);
-    });
-    document.querySelectorAll('.tab-panel').forEach(p => {
-      p.classList.toggle('active', p.id === 'tab-'+name);
-    });
-    if(name === 'employer') drawEmployerChart();
-    if(name === 'university') { drawUniDistChart(); drawPlacementChart(); }
-  }
+  // ─── CHARTS ───
+  const brand = '#0057FF', amber = '#E8920A', purple = '#6D44C0', success = '#14A05C', danger = '#DC2626', teal = '#00A693';
+  const gridColor = 'rgba(13,27,62,0.06)';
+  const fontColor = '#7A8CAD';
 
-  const teal = '#00C2B8', amber = '#F5A623', purple = '#8B5CF6', success = '#22C55E', red = '#EF4444';
-  const gridColor = 'rgba(255,255,255,0.05)';
-  const fontColor = '#718096';
-
-  // Radar
+  // Radar chart
   const radarCtx = document.getElementById('radarChart').getContext('2d');
   new Chart(radarCtx, {
     type:'radar',
-    data: {
+    data:{
       labels:['Communication','Leadership','Digital','Collaboration','Problem-Solving','Initiative'],
       datasets:[{
         label:'Saima Rahman',
         data:[88,76,91,80,74,83],
-        backgroundColor:'rgba(0,194,184,0.15)',
-        borderColor:teal,
-        pointBackgroundColor:teal,
-        pointRadius:4,
-        borderWidth:2
+        backgroundColor:'rgba(0,87,255,0.08)',
+        borderColor:brand,
+        pointBackgroundColor:brand,
+        pointRadius:4, borderWidth:2
       }]
     },
     options:{
       responsive:false,
       plugins:{legend:{display:false}},
-      scales:{
-        r:{
-          backgroundColor:'transparent',
-          grid:{color:'rgba(255,255,255,0.08)'},
-          ticks:{display:false},
-          pointLabels:{color:fontColor, font:{size:9, family:'Inter'}},
-          min:0, max:100
-        }
-      }
+      scales:{r:{
+        backgroundColor:'transparent',
+        grid:{color:'rgba(13,27,62,0.08)'},
+        ticks:{display:false},
+        pointLabels:{color:fontColor, font:{size:9,family:'Inter'}},
+        min:0, max:100
+      }}
     }
   });
 
-  // Progress line
+  // Progress line chart
   const progCtx = document.getElementById('progressChart').getContext('2d');
-  new Chart(progCtx,{
+  new Chart(progCtx, {
     type:'line',
     data:{
       labels:['Jan','Feb','Mar','Apr','May','Jun'],
       datasets:[{
         data:[62,66,70,74,78,84],
-        borderColor:teal,
-        backgroundColor:'rgba(0,194,184,0.08)',
-        fill:true,
-        tension:0.4,
-        pointBackgroundColor:teal,
-        pointRadius:4,
-        borderWidth:2.5
+        borderColor:brand,
+        backgroundColor:'rgba(0,87,255,0.07)',
+        fill:true, tension:0.4,
+        pointBackgroundColor:brand, pointRadius:4, borderWidth:2.5
       }]
     },
     options:{
@@ -1114,18 +1492,18 @@
     }
   });
 
-  // Employer bar chart (lazy draw)
+  // Employer bar chart (lazy)
   let employerChartDrawn = false;
   function drawEmployerChart() {
     if(employerChartDrawn) return; employerChartDrawn = true;
     const ctx = document.getElementById('employerChart').getContext('2d');
-    new Chart(ctx,{
+    new Chart(ctx, {
       type:'bar',
       data:{
         labels:['Univ. of Chittagong','CUET','Premier Univ.','BGC Trust','Port City Intl.'],
         datasets:[{
           data:[847,423,312,198,167],
-          backgroundColor:[teal,purple,amber,success,red],
+          backgroundColor:[brand,purple,amber,success,danger],
           borderRadius:6, borderSkipped:false
         }]
       },
@@ -1140,41 +1518,39 @@
     });
   }
 
-  // University distribution (doughnut)
+  // University doughnut (lazy)
   let uniDistDrawn = false;
   function drawUniDistChart() {
     if(uniDistDrawn) return; uniDistDrawn = true;
     const ctx = document.getElementById('uniDistChart').getContext('2d');
-    new Chart(ctx,{
+    new Chart(ctx, {
       type:'doughnut',
       data:{
         labels:['Score 80+','Score 70–79','Score 60–69','Below 60'],
         datasets:[{
           data:[22,38,28,12],
-          backgroundColor:[teal,purple,amber,red],
+          backgroundColor:[brand,purple,amber,danger],
           borderWidth:0, hoverOffset:6
         }]
       },
       options:{
         responsive:true,
-        plugins:{
-          legend:{position:'bottom',labels:{color:fontColor,font:{size:10},padding:10}}
-        }
+        plugins:{legend:{position:'bottom',labels:{color:fontColor,font:{size:10},padding:10}}}
       }
     });
   }
 
-  // Placement bar
+  // Placement bar (lazy)
   let placementDrawn = false;
   function drawPlacementChart() {
     if(placementDrawn) return; placementDrawn = true;
     const ctx = document.getElementById('placementChart').getContext('2d');
-    new Chart(ctx,{
+    new Chart(ctx, {
       type:'bar',
       data:{
         labels:['Q1','Q2','Q3','Q4'],
         datasets:[
-          {label:'Placed',data:[124,187,213,264],backgroundColor:teal,borderRadius:4,stack:'s'},
+          {label:'Placed',data:[124,187,213,264],backgroundColor:brand,borderRadius:4,stack:'s'},
           {label:'Internship',data:[89,112,134,156],backgroundColor:purple,borderRadius:4,stack:'s'}
         ]
       },
@@ -1189,13 +1565,162 @@
     });
   }
 
-  // Animate skill bars on load
+  // ─── TABS ───
+  function switchTab(name) {
+    document.querySelectorAll('.tab-btn').forEach((b,i) => {
+      b.classList.toggle('active', ['student','employer','university'][i] === name);
+    });
+    document.querySelectorAll('.tab-panel').forEach(p => {
+      p.classList.toggle('active', p.id === 'tab-'+name);
+    });
+    if(name === 'employer') drawEmployerChart();
+    if(name === 'university') { drawUniDistChart(); drawPlacementChart(); }
+  }
+
+  // ─── SKILL BAR ANIMATION ───
   window.addEventListener('load', () => {
     document.querySelectorAll('.skill-bar-fill').forEach(el => {
       const w = el.style.width; el.style.width = '0'; el.style.transition = 'width 1s ease 0.5s';
       setTimeout(() => { el.style.width = w; }, 100);
     });
   });
+
+  // ─── MOBILE NAV ───
+  function toggleNav() {
+    document.getElementById('navLinks').classList.toggle('open');
+    document.getElementById('navToggle').classList.toggle('active');
+  }
+  document.querySelectorAll('.nav-links a').forEach(a => a.addEventListener('click', () => {
+    document.getElementById('navLinks').classList.remove('open');
+    document.getElementById('navToggle').classList.remove('active');
+  }));
+
+  // ─── MODAL SYSTEM ───
+  const roleConfig = {
+    student:{
+      eyebrow:'For Students',
+      title:'Create your free profile',
+      sub:"Tell us about yourself and we'll notify you when pilot access opens in Chattogram.",
+      success:"You're on the early access list. We'll email you as soon as student onboarding opens in Chattogram.",
+      fields:[
+        {label:'Full name',type:'text',name:'name',required:true},
+        {label:'University or college',type:'text',name:'institution',required:true},
+        {label:'Email address',type:'email',name:'email',required:true},
+        {label:'Most interested in',type:'select',name:'interest',options:['Internships','Graduate jobs','Skill assessments','Career advising']}
+      ]
+    },
+    employer:{
+      eyebrow:'For Employers',
+      title:'Request employer early access',
+      sub:'Get pilot access to a verified talent pool ahead of public launch, at no cost during the pilot phase.',
+      success:'Your employer access request has been received. Our team will reach out to set up your pilot account.',
+      fields:[
+        {label:'Company name',type:'text',name:'company',required:true},
+        {label:'Work email',type:'email',name:'email',required:true},
+        {label:'Annual hiring volume',type:'select',name:'volume',options:['Under 10','10–50','50–200','200+']},
+        {label:'Roles you typically hire for',type:'textarea',name:'roles'}
+      ]
+    },
+    university:{
+      eyebrow:'For Universities',
+      title:'Partner your university',
+      sub:'Bring employability dashboards and graduate outcome reporting to your career center.',
+      success:"We've received your partnership request and will follow up to schedule an onboarding call.",
+      fields:[
+        {label:'Institution name',type:'text',name:'institution',required:true},
+        {label:'Your role / title',type:'text',name:'role',required:true},
+        {label:'Official email',type:'email',name:'email',required:true},
+        {label:'Approximate student population',type:'select',name:'size',options:['Under 1,000','1,000–5,000','5,000–15,000','15,000+']}
+      ]
+    },
+    investor:{
+      eyebrow:'For Investors',
+      title:'Request the investor brief',
+      sub:"Receive the financial model, pilot traction plan, and founder deck for CareerMark Bangladesh's seed round.",
+      success:'The investor brief and a scheduling link will be sent to your email shortly.',
+      fields:[
+        {label:'Full name',type:'text',name:'name',required:true},
+        {label:'Firm or organization',type:'text',name:'org'},
+        {label:'Email address',type:'email',name:'email',required:true},
+        {label:'Indicative ticket size',type:'select',name:'ticket',options:['Under ৳5 Lakh','৳5–20 Lakh','৳20–50 Lakh','৳50 Lakh+']},
+        {label:'Notes (optional)',type:'textarea',name:'notes'}
+      ]
+    }
+  };
+
+  let currentRole = 'student';
+
+  function buildFields(role) {
+    const cfg = roleConfig[role];
+    const container = document.getElementById('modalFields');
+    container.innerHTML = '';
+    cfg.fields.forEach(f => {
+      const wrap = document.createElement('div');
+      wrap.className = 'form-group';
+      const label = document.createElement('label');
+      label.className = 'form-label';
+      label.textContent = f.label;
+      wrap.appendChild(label);
+      let input;
+      if(f.type === 'select') {
+        input = document.createElement('select');
+        input.className = 'form-select';
+        f.options.forEach(opt => {
+          const o = document.createElement('option');
+          o.value = opt; o.textContent = opt;
+          input.appendChild(o);
+        });
+      } else if(f.type === 'textarea') {
+        input = document.createElement('textarea');
+        input.className = 'form-textarea';
+      } else {
+        input = document.createElement('input');
+        input.type = f.type;
+        input.className = 'form-input';
+      }
+      input.name = f.name;
+      if(f.required) input.required = true;
+      wrap.appendChild(input);
+      container.appendChild(wrap);
+    });
+  }
+
+  function switchModalRole(role) {
+    currentRole = role;
+    document.querySelectorAll('.modal-tab').forEach(t => t.classList.toggle('active', t.dataset.role === role));
+    const cfg = roleConfig[role];
+    document.getElementById('modalEyebrow').textContent = cfg.eyebrow;
+    document.getElementById('modalTitle').textContent = cfg.title;
+    document.getElementById('modalSub').textContent = cfg.sub;
+    buildFields(role);
+    document.getElementById('modalFormView').style.display = 'block';
+    document.getElementById('modalSuccessView').style.display = 'none';
+  }
+
+  function openModal(role) {
+    switchModalRole(role || 'student');
+    document.getElementById('modalOverlay').classList.add('open');
+    document.body.style.overflow = 'hidden';
+  }
+
+  function closeModal() {
+    document.getElementById('modalOverlay').classList.remove('open');
+    document.body.style.overflow = '';
+  }
+
+  function submitLead(e) {
+    e.preventDefault();
+    document.getElementById('modalSuccessText').textContent = roleConfig[currentRole].success;
+    document.getElementById('modalFormView').style.display = 'none';
+    document.getElementById('modalSuccessView').style.display = 'block';
+    e.target.reset();
+  }
+
+  document.addEventListener('keydown', e => { if(e.key === 'Escape') closeModal(); });
+
+  // Initialize modal fields
+  buildFields('student');
+  document.querySelector('.modal-tab[data-role="student"]').classList.add('active');
 </script>
 </body>
 </html>
